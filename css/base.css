@@ -1,0 +1,167 @@
+@font-face {
+  font-family: TC;
+  src: url(../assets/fonts/tc.woff2);
+  font-display: swap;
+}
+:root {
+  --ink: #0a1029;
+  --navy: #141e40;
+  --tile: #23345d;
+  --line: #425583;
+  --text: #fff7df;
+  --gold: #ffda73;
+  --soft: #c2cdeb;
+  --green: #88f5bb;
+  color: var(--text);
+  font:
+    16px Arial,
+    TC,
+    'Noto Sans TC',
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Noto Emoji',
+    sans-serif;
+  background: #090f26;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+input,
+textarea {
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  font-weight: bold;
+  box-shadow:
+    inset 0 -3px #0c14395e,
+    inset 0 1px #ffffff12;
+  transition: filter 0.12s;
+}
+button:hover:not(:disabled) {
+  filter: brightness(1.22);
+}
+button:active:not(:disabled) {
+  translate: 0 2px;
+}
+button:disabled {
+  cursor: default;
+  color: #b6c0da;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffd95e;
+}
+button img {
+  pointer-events: none;
+}
+[hidden] {
+  display: none !important;
+}
+em,
+i {
+  font-style: normal;
+}
+b,
+em,
+strong {
+  color: var(--gold);
+}
+small {
+  font-size: 0.83rem;
+  font-weight: 400;
+  color: var(--soft);
+}
+h1,
+h2,
+h3 {
+  font-weight: 900;
+}
+h2 {
+  font-size: 1.23rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.06em;
+}
+h3 {
+  font-size: 1rem;
+  color: var(--gold);
+  margin: 16px 0 6px;
+}
+.pixel,
+img.icon {
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+.pixel {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+}
+.red,
+.danger {
+  background: #bd354d;
+  border-color: #ff7e81;
+  color: white;
+  box-shadow:
+    inset 0 -4px #8a2442,
+    inset 0 2px #eb5961;
+  text-shadow: 0 2px #781834;
+}
+.selected,
+.primary {
+  background: #1a685e;
+  color: #ecfff6;
+  border-color: #65d7b2;
+}
+.track {
+  position: relative;
+  background: #0d1433;
+  border: 1px solid var(--line);
+  height: 22px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.track div {
+  background: linear-gradient(#63dfae 15%, #30a98d 15% 80%, #207876 80%);
+  height: 100%;
+}
+.track span {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  line-height: 20px;
+  text-shadow: 1px 1px 2px black;
+  font-size: 0.82rem;
+}

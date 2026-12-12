@@ -1,0 +1,935 @@
+[
+  {
+    "id": "001",
+    "name": "叮！",
+    "description": "生涯有效點擊 1 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "1"
+  },
+  {
+    "id": "002",
+    "name": "第一百聲",
+    "description": "生涯有效點擊 100 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "100"
+  },
+  {
+    "id": "003",
+    "name": "有人在敲門",
+    "description": "生涯有效點擊 500 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "500"
+  },
+  {
+    "id": "004",
+    "name": "叩叩叩到千",
+    "description": "生涯有效點擊 1,000 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "1000"
+  },
+  {
+    "id": "005",
+    "name": "聖誕鼓手",
+    "description": "生涯有效點擊 5,000 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "5000"
+  },
+  {
+    "id": "006",
+    "name": "指尖冒煙",
+    "description": "生涯有效點擊 10,000 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "10000"
+  },
+  {
+    "id": "007",
+    "name": "滑鼠申請休假",
+    "description": "生涯有效點擊 25,000 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "25000"
+  },
+  {
+    "id": "008",
+    "name": "左鍵的年終獎金",
+    "description": "生涯有效點擊 50,000 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "50000"
+  },
+  {
+    "id": "009",
+    "name": "十萬次安可",
+    "description": "生涯有效點擊 100,000 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "100000"
+  },
+  {
+    "id": "010",
+    "name": "聖誕夜不插電",
+    "description": "生涯有效點擊 150,000 次",
+    "category": "累計點擊",
+    "kind": "clicks",
+    "hidden": false,
+    "goal": "150000"
+  },
+  {
+    "id": "011",
+    "name": "第一份禮物",
+    "description": "生涯累計取得 1 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "1"
+  },
+  {
+    "id": "012",
+    "name": "襪子裝滿了",
+    "description": "生涯累計取得 100 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "100"
+  },
+  {
+    "id": "013",
+    "name": "萬事起頭",
+    "description": "生涯累計取得 1萬 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "10000"
+  },
+  {
+    "id": "014",
+    "name": "一車雪",
+    "description": "生涯累計取得 100萬 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "1000000"
+  },
+  {
+    "id": "015",
+    "name": "橫跨一億個屋頂",
+    "description": "生涯累計取得 1億 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "100000000"
+  },
+  {
+    "id": "016",
+    "name": "雪橇超載",
+    "description": "生涯累計取得 100億 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "10000000000"
+  },
+  {
+    "id": "017",
+    "name": "兆亮聖誕夜",
+    "description": "生涯累計取得 1兆 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "1000000000000"
+  },
+  {
+    "id": "018",
+    "name": "北極倉庫爆滿",
+    "description": "生涯累計取得 100兆 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "100000000000000"
+  },
+  {
+    "id": "019",
+    "name": "京天動地",
+    "description": "生涯累計取得 1京 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "10000000000000000"
+  },
+  {
+    "id": "020",
+    "name": "十京大補湯",
+    "description": "生涯累計取得 10京 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "100000000000000000"
+  },
+  {
+    "id": "021",
+    "name": "百京歲",
+    "description": "生涯累計取得 100京 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "1000000000000000000"
+  },
+  {
+    "id": "022",
+    "name": "千京散盡還復來",
+    "description": "生涯累計取得 1,000京 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "10000000000000000000"
+  },
+  {
+    "id": "023",
+    "name": "垓到我了",
+    "description": "生涯累計取得 1垓 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "100000000000000000000"
+  },
+  {
+    "id": "024",
+    "name": "三垓同堂",
+    "description": "生涯累計取得 3垓 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "300000000000000000000"
+  },
+  {
+    "id": "025",
+    "name": "五十級的旅費",
+    "description": "生涯累計取得 6.25垓 個 Padoru",
+    "category": "生涯產量",
+    "kind": "income",
+    "hidden": false,
+    "goal": "625000000000000000000"
+  },
+  {
+    "id": "026",
+    "name": "自己動了",
+    "description": "常態每秒自動產量達 1 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "1"
+  },
+  {
+    "id": "027",
+    "name": "百聲齊放",
+    "description": "常態每秒自動產量達 100 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "100"
+  },
+  {
+    "id": "028",
+    "name": "萬蝠奔騰",
+    "description": "常態每秒自動產量達 1萬 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "10000"
+  },
+  {
+    "id": "029",
+    "name": "雪崩預警",
+    "description": "常態每秒自動產量達 100萬 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "1000000"
+  },
+  {
+    "id": "030",
+    "name": "億秒不停",
+    "description": "常態每秒自動產量達 1億 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "100000000"
+  },
+  {
+    "id": "031",
+    "name": "工廠不打烊",
+    "description": "常態每秒自動產量達 100億 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "10000000000"
+  },
+  {
+    "id": "032",
+    "name": "兆常營業",
+    "description": "常態每秒自動產量達 1兆 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "1000000000000"
+  },
+  {
+    "id": "033",
+    "name": "北極輸送帶",
+    "description": "常態每秒自動產量達 10兆 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "10000000000000"
+  },
+  {
+    "id": "034",
+    "name": "禮物瀑布",
+    "description": "常態每秒自動產量達 100兆 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "100000000000000"
+  },
+  {
+    "id": "035",
+    "name": "每秒一千兆",
+    "description": "常態每秒自動產量達 1,000兆 個 Padoru",
+    "category": "每秒產量",
+    "kind": "rate",
+    "hidden": false,
+    "goal": "1000000000000000"
+  },
+  {
+    "id": "036",
+    "name": "抱一個",
+    "description": "本輪持有 1 個 Rluo玩偶",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "doll",
+    "goal": "1"
+  },
+  {
+    "id": "037",
+    "name": "玩偶開班了",
+    "description": "本輪持有 25 個 Rluo玩偶",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "doll",
+    "goal": "25"
+  },
+  {
+    "id": "038",
+    "name": "床位不足",
+    "description": "本輪持有 100 個 Rluo玩偶",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "doll",
+    "goal": "100"
+  },
+  {
+    "id": "039",
+    "name": "揮一下",
+    "description": "本輪持有 1 個聖誕魔杖",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "wand",
+    "goal": "1"
+  },
+  {
+    "id": "040",
+    "name": "魔杖管弦樂團",
+    "description": "本輪持有 25 個聖誕魔杖",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "wand",
+    "goal": "25"
+  },
+  {
+    "id": "041",
+    "name": "禁止攜帶長條物",
+    "description": "本輪持有 100 個聖誕魔杖",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "wand",
+    "goal": "100"
+  },
+  {
+    "id": "042",
+    "name": "套牢了",
+    "description": "本輪持有 1 個魔法戒指",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "ring",
+    "goal": "1"
+  },
+  {
+    "id": "043",
+    "name": "手指不夠用",
+    "description": "本輪持有 25 個魔法戒指",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "ring",
+    "goal": "25"
+  },
+  {
+    "id": "044",
+    "name": "戒指比手多",
+    "description": "本輪持有 100 個魔法戒指",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "ring",
+    "goal": "100"
+  },
+  {
+    "id": "045",
+    "name": "第一鏟",
+    "description": "本輪持有 1 個 Padoru礦場",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "mine",
+    "goal": "1"
+  },
+  {
+    "id": "046",
+    "name": "礦坑裡的鈴聲",
+    "description": "本輪持有 25 個 Padoru礦場",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "mine",
+    "goal": "25"
+  },
+  {
+    "id": "047",
+    "name": "挖到北極去",
+    "description": "本輪持有 100 個 Padoru礦場",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "mine",
+    "goal": "100"
+  },
+  {
+    "id": "048",
+    "name": "黑炭開工",
+    "description": "本輪持有 1 個黑炭工廠",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "coal",
+    "goal": "1"
+  },
+  {
+    "id": "049",
+    "name": "肉球打卡",
+    "description": "本輪持有 25 個黑炭工廠",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "coal",
+    "goal": "25"
+  },
+  {
+    "id": "050",
+    "name": "黑貓產業園",
+    "description": "本輪持有 100 個黑炭工廠",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "coal",
+    "goal": "100"
+  },
+  {
+    "id": "051",
+    "name": "開台囉",
+    "description": "本輪持有 1 個蝙蝠直播間",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "live",
+    "goal": "1"
+  },
+  {
+    "id": "052",
+    "name": "二十五台聯播",
+    "description": "本輪持有 25 個蝙蝠直播間",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "live",
+    "goal": "25"
+  },
+  {
+    "id": "053",
+    "name": "百台同時晚安",
+    "description": "本輪持有 100 個蝙蝠直播間",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "live",
+    "goal": "100"
+  },
+  {
+    "id": "054",
+    "name": "雞腿交出來",
+    "description": "本輪持有 1 個糧食徵收螈",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "newt",
+    "goal": "1"
+  },
+  {
+    "id": "055",
+    "name": "蠑螈糧倉",
+    "description": "本輪持有 25 個糧食徵收螈",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "newt",
+    "goal": "25"
+  },
+  {
+    "id": "056",
+    "name": "全村的晚餐",
+    "description": "本輪持有 100 個糧食徵收螈",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "newt",
+    "goal": "100"
+  },
+  {
+    "id": "057",
+    "name": "傳個蝠音",
+    "description": "本輪持有 1 個蝠音傳遞會",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "church",
+    "goal": "1"
+  },
+  {
+    "id": "058",
+    "name": "耳朵借我",
+    "description": "本輪持有 25 個蝠音傳遞會",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "church",
+    "goal": "25"
+  },
+  {
+    "id": "059",
+    "name": "百蝠齊鳴",
+    "description": "本輪持有 100 個蝠音傳遞會",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "church",
+    "goal": "100"
+  },
+  {
+    "id": "060",
+    "name": "聖誕老人請留步",
+    "description": "本輪持有 1 個被綁架的聖誕老人",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "santa",
+    "goal": "1"
+  },
+  {
+    "id": "061",
+    "name": "雪橇排排停",
+    "description": "本輪持有 10 個被綁架的聖誕老人",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "santa",
+    "goal": "10"
+  },
+  {
+    "id": "062",
+    "name": "北極尋人啟事",
+    "description": "本輪持有 50 個被綁架的聖誕老人",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "santa",
+    "goal": "50"
+  },
+  {
+    "id": "063",
+    "name": "開機有蝠",
+    "description": "本輪持有 1 個聖誕伺蝠器",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "server",
+    "goal": "1"
+  },
+  {
+    "id": "064",
+    "name": "機房裡在下雪",
+    "description": "本輪持有 10 個聖誕伺蝠器",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "server",
+    "goal": "10"
+  },
+  {
+    "id": "065",
+    "name": "五十台都在唱",
+    "description": "本輪持有 50 個聖誕伺蝠器",
+    "category": "設備收藏",
+    "kind": "equipment",
+    "hidden": false,
+    "target": "server",
+    "goal": "50"
+  },
+  {
+    "id": "066",
+    "name": "黃金右手",
+    "description": "「點擊手套」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "glove",
+    "goal": "10"
+  },
+  {
+    "id": "067",
+    "name": "毛衣織好了",
+    "description": "「黑炭的毛」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "fur",
+    "goal": "10"
+  },
+  {
+    "id": "068",
+    "name": "一滴不剩",
+    "description": "「魔力藥水」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "potion",
+    "goal": "10"
+  },
+  {
+    "id": "069",
+    "name": "十指連心",
+    "description": "「多重戒指欄位」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "slots",
+    "goal": "10"
+  },
+  {
+    "id": "070",
+    "name": "礦車沒煞車了",
+    "description": "「採集加速」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "drill",
+    "goal": "10"
+  },
+  {
+    "id": "071",
+    "name": "全員到齊",
+    "description": "「黑炭的蝙蝠員工」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "workers",
+    "goal": "10"
+  },
+  {
+    "id": "072",
+    "name": "粉絲坐滿了",
+    "description": "「粉絲俱樂部」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "fans",
+    "goal": "10"
+  },
+  {
+    "id": "073",
+    "name": "雞腿自由",
+    "description": "「金黃酥脆大雞腿」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "chicken",
+    "goal": "10"
+  },
+  {
+    "id": "074",
+    "name": "蝠兄蝠弟",
+    "description": "「蝙蝠小弟」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "bats",
+    "goal": "10"
+  },
+  {
+    "id": "075",
+    "name": "妖精也要年假",
+    "description": "「被綁架的聖誕妖精」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "elf",
+    "goal": "10"
+  },
+  {
+    "id": "076",
+    "name": "核心溫度正常",
+    "description": "「batel自研核心」升至 10 級",
+    "category": "升級收藏",
+    "kind": "upgrade",
+    "hidden": false,
+    "target": "batel",
+    "goal": "10"
+  },
+  {
+    "id": "077",
+    "name": "又見面了",
+    "description": "結算後轉生等級達 1 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "1"
+  },
+  {
+    "id": "078",
+    "name": "再唱五次",
+    "description": "結算後轉生等級達 5 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "5"
+  },
+  {
+    "id": "079",
+    "name": "十全十美",
+    "description": "結算後轉生等級達 10 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "10"
+  },
+  {
+    "id": "080",
+    "name": "十五月圓",
+    "description": "結算後轉生等級達 15 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "15"
+  },
+  {
+    "id": "081",
+    "name": "第二十個冬天",
+    "description": "結算後轉生等級達 20 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "20"
+  },
+  {
+    "id": "082",
+    "name": "聖誕節的數字",
+    "description": "結算後轉生等級達 25 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "25"
+  },
+  {
+    "id": "083",
+    "name": "三十而立",
+    "description": "結算後轉生等級達 30 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "30"
+  },
+  {
+    "id": "084",
+    "name": "三十五次初雪",
+    "description": "結算後轉生等級達 35 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "35"
+  },
+  {
+    "id": "085",
+    "name": "四十不惑",
+    "description": "結算後轉生等級達 40 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "40"
+  },
+  {
+    "id": "086",
+    "name": "聖誕快樂，明年見",
+    "description": "結算後轉生等級達 50 級",
+    "category": "轉生",
+    "kind": "level",
+    "hidden": false,
+    "goal": "50"
+  },
+  {
+    "id": "087",
+    "name": "金光一閃",
+    "description": "生涯成功採集黃金 Padoru 1 次",
+    "category": "隨機事件",
+    "kind": "caught",
+    "hidden": false,
+    "goal": "1"
+  },
+  {
+    "id": "088",
+    "name": "小心金色物體",
+    "description": "生涯成功採集黃金 Padoru 5 次",
+    "category": "隨機事件",
+    "kind": "caught",
+    "hidden": false,
+    "goal": "5"
+  },
+  {
+    "id": "089",
+    "name": "黃金獵人",
+    "description": "生涯成功採集黃金 Padoru 10 次",
+    "category": "隨機事件",
+    "kind": "caught",
+    "hidden": false,
+    "goal": "10"
+  },
+  {
+    "id": "090",
+    "name": "聖誕限定款",
+    "description": "生涯成功採集黃金 Padoru 25 次",
+    "category": "隨機事件",
+    "kind": "caught",
+    "hidden": false,
+    "goal": "25"
+  },
+  {
+    "id": "091",
+    "name": "金光閃閃",
+    "description": "生涯成功採集黃金 Padoru 50 次",
+    "category": "隨機事件",
+    "kind": "caught",
+    "hidden": false,
+    "goal": "50"
+  },
+  {
+    "id": "092",
+    "name": "百發百中",
+    "description": "生涯成功採集黃金 Padoru 100 次",
+    "category": "隨機事件",
+    "kind": "caught",
+    "hidden": false,
+    "goal": "100"
+  },
+  {
+    "id": "093",
+    "name": "Rluo Padoru！",
+    "description": "畫面角落偶爾出現一隻蝙蝠",
+    "category": "隱藏成就",
+    "kind": "secret",
+    "hidden": true
+  },
+  {
+    "id": "094",
+    "name": "小黃遊大師",
+    "description": "黃金 Padoru 出現後 1 秒內成功採集即取得成就",
+    "category": "隱藏成就",
+    "kind": "secret",
+    "hidden": true
+  },
+  {
+    "id": "095",
+    "name": "蠑譽特派螈",
+    "description": "本輪持有的設備中，除糧食徵收螈外，其餘九種必須各有且僅有 1 個",
+    "category": "隱藏成就",
+    "kind": "secret",
+    "hidden": true
+  },
+  {
+    "id": "096",
+    "name": "黑炭富翁",
+    "description": "同時持有恰好 222 個黑炭工廠",
+    "category": "隱藏成就",
+    "kind": "secret",
+    "hidden": true
+  },
+  {
+    "id": "097",
+    "name": "手指還好嗎？",
+    "description": "連續 10 秒，每秒至少有效點擊 10 次",
+    "category": "隱藏成就",
+    "kind": "secret",
+    "hidden": true
+  },
+  {
+    "id": "098",
+    "name": "聖誕老人失蹤案",
+    "description": "同時持有恰好 25 個被綁架的聖誕老人",
+    "category": "隱藏成就",
+    "kind": "secret",
+    "hidden": true
+  },
+  {
+    "id": "099",
+    "name": "一毛不拔",
+    "description": "本輪未購買任何設備，僅靠點擊累計獲得 10,000 個 Padoru",
+    "category": "隱藏成就",
+    "kind": "secret",
+    "hidden": true
+  },
+  {
+    "id": "100",
+    "name": "聖誕老人加班中",
+    "description": "單次離線至少 24 小時",
+    "category": "隱藏成就",
+    "kind": "secret",
+    "hidden": true
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "gold": [
+    180,
+    420,
+    15
+  ],
+  "bat": [
+    600,
+    1200,
+    8
+  ],
+  "rewards": [
+    {
+      "id": "all",
+      "name": "聖誕快樂！",
+      "weight": 35,
+      "factor": 7,
+      "duration": 77
+    },
+    {
+      "id": "harvest",
+      "name": "Padoru 大豐收",
+      "weight": 30,
+      "factor": 900,
+      "duration": 0
+    },
+    {
+      "id": "burst",
+      "name": "手速爆發",
+      "weight": 20,
+      "factor": 77,
+      "duration": 15
+    },
+    {
+      "id": "cat",
+      "name": "黑炭來幫忙",
+      "weight": 10,
+      "factor": 20,
+      "duration": 120
+    },
+    {
+      "id": "miracle",
+      "name": "聖誕奇蹟",
+      "weight": 5,
+      "factor": 7200,
+      "duration": 0
+    }
+  ]
+}

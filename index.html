@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111831" />
+    <title>Rluo Padoru Clicker</title>
+    <link rel="icon" href="./assets/padoru.png" />
+    <link rel="stylesheet" href="./assets/fonts/400.css" />
+    <link rel="stylesheet" href="./assets/fonts/tc.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
+  </head>
+  <body>
+    <header>
+      <h1><span id="logo"></span>Rluo Padoru <em>Clicker</em></h1>
+      <nav></nav>
+      <button id="menu" data-act="menu" aria-label="選單">☰</button>
+    </header>
+    <main>
+      <section id="stage">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <div id="score">
+          <div class="money"><i class="coin"></i><strong id="cash">0</strong></div>
+          <div class="unit">Padoru</div>
+          <div id="speed">每秒生產 <b id="auto">0</b> <span></span> 每次點擊 <b id="tap">1</b></div>
+          <small>近 10 秒平均 <b id="avg">0</b> /s</small>
+          <div id="buffs"></div>
+        </div>
+        <button id="hero" aria-label="點擊 Padoru">
+          <img draggable="false" src="./assets/padoru.png" alt="Padoru" />
+        </button>
+        <div id="hint" hidden>
+          <button id="tip" data-act="next"></button
+          ><button data-act="skip" aria-label="跳過教學">×</button>
+        </div>
+        <button id="gold" aria-label="黃金 Padoru" data-act="gold" hidden>
+          <img src="./assets/padoru.png" alt="" />
+        </button>
+        <button id="bat" aria-label="蝙蝠" hidden data-act="bat">🦇</button>
+        <footer>
+          <b id="level"></b>
+          <div class="track">
+            <div id="fill"></div>
+            <span id="meter"></span>
+          </div>
+          <button class="red" id="rebirth" data-act="prestige">轉生</button>
+        </footer>
+      </section>
+      <aside>
+        <div id="tabs">
+          <button data-tab="shop">設備</button><button data-tab="ups">升級</button
+          ><button data-act="prestige">轉生</button>
+        </div>
+        <section id="ups">
+          <h2><i id="upIcon"></i>升級 <small id="upCount"></small></h2>
+          <div id="grid"></div>
+        </section>
+        <section id="shop">
+          <h2><i id="shopIcon"></i>設備<small id="owned"></small></h2>
+          <div id="batch"></div>
+          <div id="items"></div>
+          <div id="shopFoot"></div>
+        </section>
+      </aside>
+    </main>
+    <div id="tooltip" hidden></div>
+    <div id="notice" aria-live="polite"></div>
+    <div id="warning" hidden></div>
+    <dialog id="modal">
+      <div class="dialogTop">
+        <h2 id="title"></h2>
+        <button data-act="close" aria-label="關閉">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="blocked">
+      <h2>遊戲已在其他分頁中運行。</h2>
+      <button class="red" id="take">切換至此分頁</button>
+    </dialog>
+    <noscript>請啟用 JavaScript。</noscript>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

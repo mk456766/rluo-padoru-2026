@@ -1,0 +1,2826 @@
+{
+  "profiles": [
+    [
+      1,
+      10,
+      2
+    ],
+    [
+      3,
+      10,
+      4
+    ],
+    [
+      5,
+      15,
+      6
+    ],
+    [
+      8,
+      20,
+      8
+    ]
+  ],
+  "results": [
+    {
+      "profile": 0,
+      "seed": 2654435761,
+      "days": 39,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 1,
+      "seed": 1013904226,
+      "days": 16.672268518518518,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 3668339987,
+      "days": 11,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 2027808452,
+      "days": 7.009594907407408,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 387276917,
+      "days": 40,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 1,
+      "seed": 3041712678,
+      "days": 18.002476851851853,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 1401181143,
+      "days": 10.2,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 4055616904,
+      "days": 7.009467592592593,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2415085369,
+      "days": 40.00443287037037,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 774553834,
+      "days": 17.003564814814816,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 2,
+      "seed": 3428989595,
+      "days": 10.409988425925926,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 1788458060,
+      "days": 6.875,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 0,
+      "seed": 147926525,
+      "days": 40.003935185185185,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2802362286,
+      "days": 17,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 1161830751,
+      "days": 10.8,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 3816266512,
+      "days": 7.137858796296296,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 2175734977,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 535203442,
+      "days": 16.666666666666668,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 3189639203,
+      "days": 10.6025,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 1549107668,
+      "days": 6.631215277777778,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 4203543429,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2563011894,
+      "days": 17.66814814814815,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 922480359,
+      "days": 10.409548611111111,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 3576916120,
+      "days": 6.88037037037037,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1936384585,
+      "days": 41,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 1,
+      "seed": 295853050,
+      "days": 18.001435185185183,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 2950288811,
+      "days": 10.602951388888888,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 1309757276,
+      "days": 6.501469907407407,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 3964193037,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2323661502,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 683129967,
+      "days": 10.2,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 3337565728,
+      "days": 7.007685185185185,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1697034193,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 56502658,
+      "days": 16.333333333333332,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 2710938419,
+      "days": 10.805578703703704,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 1070406884,
+      "days": 6.879027777777778,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3724842645,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2084311110,
+      "days": 17.668703703703702,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 443779575,
+      "days": 11,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 3098215336,
+      "days": 7.012534722222222,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1457683801,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 4112119562,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 2471588027,
+      "days": 10.406273148148149,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 831056492,
+      "days": 6.632881944444445,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 3485492253,
+      "days": 42.004074074074076,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1844960718,
+      "days": 17.333622685185187,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 2,
+      "seed": 204429183,
+      "days": 10.8,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 3,
+      "seed": 2858864944,
+      "days": 6.8759143518518515,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1218333409,
+      "days": 40,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 1,
+      "seed": 3872769170,
+      "days": 17.668229166666666,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 2232237635,
+      "days": 10.20574074074074,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 591706100,
+      "days": 7.0062037037037035,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 3246141861,
+      "days": 42.00646990740741,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1605610326,
+      "days": 17,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 4260046087,
+      "days": 10.003078703703704,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 2619514552,
+      "days": 7.125,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 978983017,
+      "days": 38,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3633418778,
+      "days": 17.339282407407406,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 1992887243,
+      "days": 10.8,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 352355708,
+      "days": 6.754178240740741,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 3006791469,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1366259934,
+      "days": 18,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 4020695695,
+      "days": 10.803796296296296,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 2380164160,
+      "days": 7.375,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 739632625,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3394068386,
+      "days": 17,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 1753536851,
+      "days": 10.60605324074074,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 113005316,
+      "days": 7.1303935185185185,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2767441077,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1126909542,
+      "days": 16.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 3781345303,
+      "days": 10.604421296296296,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 2140813768,
+      "days": 6.625,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 500282233,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3154717994,
+      "days": 17.00625,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 1514186459,
+      "days": 10.6,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 4168622220,
+      "days": 6.6338078703703705,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 2528090685,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 887559150,
+      "days": 16.00585648148148,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 3541994911,
+      "days": 10.602372685185186,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 1901463376,
+      "days": 7.508287037037037,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 260931841,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2915367602,
+      "days": 17,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 1274836067,
+      "days": 11.008356481481481,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 3929271828,
+      "days": 7.002337962962963,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 2288740293,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 648208758,
+      "days": 17,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 3302644519,
+      "days": 10.605092592592593,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 1662112984,
+      "days": 6.879849537037037,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 21581449,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2676017210,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 1035485675,
+      "days": 11.2,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 3689921436,
+      "days": 7.25837962962963,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2049389901,
+      "days": 37.004386574074076,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 408858366,
+      "days": 18.001689814814814,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 3063294127,
+      "days": 10.40150462962963,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 1422762592,
+      "days": 7.006446759259259,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 4077198353,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2436666818,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 796135283,
+      "days": 11.006157407407407,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 3450571044,
+      "days": 6.75,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 1810039509,
+      "days": 43,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 169507974,
+      "days": 17,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 2823943735,
+      "days": 10.803101851851851,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 1183412200,
+      "days": 7.009143518518519,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3837847961,
+      "days": 37,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2197316426,
+      "days": 17.005219907407408,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 556784891,
+      "days": 11,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 3,
+      "seed": 3211220652,
+      "days": 7.25,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 1570689117,
+      "days": 41,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 1,
+      "seed": 4225124878,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 2584593343,
+      "days": 10.405891203703703,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 944061808,
+      "days": 7,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 3598497569,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1957966034,
+      "days": 16.333333333333332,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 317434499,
+      "days": 11.001956018518518,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 2971870260,
+      "days": 6.8840972222222225,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1331338725,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3985774486,
+      "days": 17.333506944444444,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 2345242951,
+      "days": 10.8,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 704711416,
+      "days": 6.758252314814815,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3359147177,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1718615642,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 78084107,
+      "days": 10.8,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 3,
+      "seed": 2732519868,
+      "days": 7.13707175925926,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1091988333,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3746424094,
+      "days": 16.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 2105892559,
+      "days": 10.606724537037037,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 465361024,
+      "days": 7,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 3119796785,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1479265250,
+      "days": 17.33570601851852,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 4133701011,
+      "days": 10.406180555555556,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 2493169476,
+      "days": 6.8759375,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 852637941,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3507073702,
+      "days": 18,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 2,
+      "seed": 1866542167,
+      "days": 11.2,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 3,
+      "seed": 226010632,
+      "days": 7.25,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 2880446393,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1239914858,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 3894350619,
+      "days": 10.805300925925925,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 2253819084,
+      "days": 6.875,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 613287549,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3267723310,
+      "days": 16.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 1627191775,
+      "days": 10.809953703703703,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 4281627536,
+      "days": 6.7584375,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2641096001,
+      "days": 40,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 1,
+      "seed": 1000564466,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 3655000227,
+      "days": 10.400324074074074,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 2014468692,
+      "days": 6.754861111111111,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 373937157,
+      "days": 38.00271990740741,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 1,
+      "seed": 3028372918,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 1387841383,
+      "days": 11.2,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 4042277144,
+      "days": 7.25,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 0,
+      "seed": 2401745609,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 761214074,
+      "days": 16.669444444444444,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 3415649835,
+      "days": 11,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 1775118300,
+      "days": 6.75,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 134586765,
+      "days": 38,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2789022526,
+      "days": 17.005810185185187,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 2,
+      "seed": 1148490991,
+      "days": 10.808171296296296,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 3802926752,
+      "days": 7.125,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 2162395217,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 521863682,
+      "days": 17.00630787037037,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 3176299443,
+      "days": 11.008402777777778,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 1535767908,
+      "days": 7.25,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 4190203669,
+      "days": 41,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 1,
+      "seed": 2549672134,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 909140599,
+      "days": 11.2,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 3563576360,
+      "days": 7.13287037037037,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1923044825,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 282513290,
+      "days": 17.669050925925927,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 2936949051,
+      "days": 10.4,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 1296417516,
+      "days": 6.634560185185185,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 3950853277,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2310321742,
+      "days": 17,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 669790207,
+      "days": 10.603877314814815,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 3324225968,
+      "days": 7.263391203703704,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1683694433,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 43162898,
+      "days": 16.333333333333332,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 2697598659,
+      "days": 10.80943287037037,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 1057067124,
+      "days": 6.633298611111111,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3711502885,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2070971350,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 430439815,
+      "days": 10.40630787037037,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 3084875576,
+      "days": 6.880891203703704,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 1444344041,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 4098779802,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 2458248267,
+      "days": 11.40363425925926,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 817716732,
+      "days": 6.510243055555556,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3472152493,
+      "days": 40.00527777777778,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1831620958,
+      "days": 17.00175925925926,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 191089423,
+      "days": 10.801527777777778,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 2845525184,
+      "days": 7.004571759259259,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1204993649,
+      "days": 38,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3859429410,
+      "days": 17,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 2218897875,
+      "days": 11.4,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 578366340,
+      "days": 6.885729166666667,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 3232802101,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1592270566,
+      "days": 17,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 4246706327,
+      "days": 10.406400462962964,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 2606174792,
+      "days": 7.375,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 965643257,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3620079018,
+      "days": 16.66935185185185,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 2,
+      "seed": 1979547483,
+      "days": 10.600451388888889,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 339015948,
+      "days": 6.75,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 2993451709,
+      "days": 38,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1352920174,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 4007355935,
+      "days": 10.404166666666667,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 2366824400,
+      "days": 7,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 726292865,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3380728626,
+      "days": 16.666666666666668,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 1740197091,
+      "days": 11,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 99665556,
+      "days": 6.875,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 2754101317,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1113569782,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 3768005543,
+      "days": 11.2,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 3,
+      "seed": 2127474008,
+      "days": 7.134027777777778,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 486942473,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3141378234,
+      "days": 17.67246527777778,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 1500846699,
+      "days": 11.208703703703703,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 4155282460,
+      "days": 7.005821759259259,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 2514750925,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 874219390,
+      "days": 17,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 3528655151,
+      "days": 11.40693287037037,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 1888123616,
+      "days": 7.25,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 247592081,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2902027842,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 1261496307,
+      "days": 10.007326388888888,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 3915932068,
+      "days": 6.752569444444444,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2275400533,
+      "days": 40.00449074074074,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 634868998,
+      "days": 16.669328703703705,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 3289304759,
+      "days": 10.010150462962963,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 1648773224,
+      "days": 6.759884259259259,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 8241689,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2662677450,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 1022145915,
+      "days": 11.20482638888889,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 3676581676,
+      "days": 6.882118055555556,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2036050141,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 395518606,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 3049954367,
+      "days": 10.202569444444444,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 1409422832,
+      "days": 6.883587962962963,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 4063858593,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2423327058,
+      "days": 18,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 782795523,
+      "days": 10.809641203703704,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 3437231284,
+      "days": 7.125,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 0,
+      "seed": 1796699749,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 156168214,
+      "days": 16.66865740740741,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 2810603975,
+      "days": 11,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 1170072440,
+      "days": 6.884803240740741,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 3824508201,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2183976666,
+      "days": 17.004780092592593,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 543445131,
+      "days": 11.210393518518519,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 3197880892,
+      "days": 7.375,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 1557349357,
+      "days": 38.005208333333336,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 4211785118,
+      "days": 17.334398148148146,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 2571253583,
+      "days": 11.004236111111112,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 930722048,
+      "days": 6.876226851851852,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3585157809,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1944626274,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 304094739,
+      "days": 11.405127314814814,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 2958530500,
+      "days": 6.625694444444444,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1317998965,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3972434726,
+      "days": 17.339189814814816,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 2331903191,
+      "days": 10.402627314814815,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 691371656,
+      "days": 6.888391203703704,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3345807417,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1705275882,
+      "days": 18.005601851851853,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 64744347,
+      "days": 10.60212962962963,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 2719180108,
+      "days": 7.25,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 1078648573,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3733084334,
+      "days": 16.338912037037037,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 2092552799,
+      "days": 10.600532407407407,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 452021264,
+      "days": 7.125,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3106457025,
+      "days": 41,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1465925490,
+      "days": 18.333333333333332,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 4120361251,
+      "days": 10.809826388888888,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 2479829716,
+      "days": 7.375,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 839298181,
+      "days": 41.00081018518519,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3493733942,
+      "days": 17.00443287037037,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 1853202407,
+      "days": 11,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 212670872,
+      "days": 7.1382060185185185,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2867106633,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1226575098,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 3881010859,
+      "days": 11,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 2240479324,
+      "days": 7,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 599947789,
+      "days": 39,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 1,
+      "seed": 3254383550,
+      "days": 17,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 1613852015,
+      "days": 10.6,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 4268287776,
+      "days": 6.75,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 2627756241,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 987224706,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 3641660467,
+      "days": 10.403125,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 2001128932,
+      "days": 7.125,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 360597397,
+      "days": 38,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3015033158,
+      "days": 17,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 1374501623,
+      "days": 10.80425925925926,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 4028937384,
+      "days": 6.762650462962963,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2388405849,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 747874314,
+      "days": 16.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 3402310075,
+      "days": 10.806377314814815,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 1761778540,
+      "days": 6.625,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 121247005,
+      "days": 40,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 1,
+      "seed": 2775682766,
+      "days": 17.333796296296295,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 1135151231,
+      "days": 10.606226851851853,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 3789586992,
+      "days": 7.125,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 2149055457,
+      "days": 35,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 1,
+      "seed": 508523922,
+      "days": 17.001030092592593,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 3162959683,
+      "days": 10.403541666666667,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 1522428148,
+      "days": 7.375,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 4176863909,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2536332374,
+      "days": 17.004328703703703,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 895800839,
+      "days": 10.4015625,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 3550236600,
+      "days": 7,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 0,
+      "seed": 1909705065,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 269173530,
+      "days": 17.667418981481482,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 2923609291,
+      "days": 11.408067129629629,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 1283077756,
+      "days": 7.507418981481481,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 3937513517,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2296981982,
+      "days": 17.667962962962964,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 656450447,
+      "days": 11.406921296296296,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 3310886208,
+      "days": 7.001377314814815,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1670354673,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 29823138,
+      "days": 17,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 2684258899,
+      "days": 11.4,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 3,
+      "seed": 1043727364,
+      "days": 7.504085648148148,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 3698163125,
+      "days": 41,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 1,
+      "seed": 2057631590,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 417100055,
+      "days": 10.6,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 3071535816,
+      "days": 6.886608796296296,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1431004281,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 4085440042,
+      "days": 17.667453703703703,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 2444908507,
+      "days": 11.003148148148147,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 804376972,
+      "days": 7.1323032407407405,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3458812733,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1818281198,
+      "days": 17.001828703703705,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 2,
+      "seed": 177749663,
+      "days": 10.40525462962963,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 2832185424,
+      "days": 6.880219907407407,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 1191653889,
+      "days": 38,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 1,
+      "seed": 3846089650,
+      "days": 18,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 2205558115,
+      "days": 10.802939814814815,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 565026580,
+      "days": 6.875,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 3219462341,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1578930806,
+      "days": 17,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 2,
+      "seed": 4233366567,
+      "days": 10.8,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 3,
+      "seed": 2592835032,
+      "days": 7.006168981481482,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 952303497,
+      "days": 37,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3606739258,
+      "days": 17.004444444444445,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 2,
+      "seed": 1966207723,
+      "days": 11.4,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 3,
+      "seed": 325676188,
+      "days": 7.008715277777778,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2980111949,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1339580414,
+      "days": 18.0034375,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 3994016175,
+      "days": 10.807488425925927,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 2353484640,
+      "days": 7.25,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 712953105,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3367388866,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 2,
+      "seed": 1726857331,
+      "days": 11,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 86325796,
+      "days": 6.883125,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 2740761557,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 1100230022,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 3754665783,
+      "days": 11,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 2114134248,
+      "days": 7.009895833333333,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 473602713,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 3128038474,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 1487506939,
+      "days": 11.203391203703704,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 4141942700,
+      "days": 7.261122685185185,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2501411165,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 860879630,
+      "days": 17.006273148148146,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 3515315391,
+      "days": 11,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 3,
+      "seed": 1874783856,
+      "days": 7.625,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 234252321,
+      "days": 42,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2888688082,
+      "days": 17.33421296296296,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 1248156547,
+      "days": 11.20837962962963,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 3,
+      "seed": 3902592308,
+      "days": 6.75,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 2262060773,
+      "days": 39,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 621529238,
+      "days": 18.333333333333332,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 2,
+      "seed": 3275964999,
+      "days": 11.008657407407407,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 1635433464,
+      "days": 7.375,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 0,
+      "seed": 4289869225,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 2649337690,
+      "days": 17.666666666666668,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 1008806155,
+      "days": 10.009340277777778,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 3663241916,
+      "days": 6.753761574074074,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 2022710381,
+      "days": 40.00269675925926,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 382178846,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 2,
+      "seed": 3036614607,
+      "days": 10.606527777777778,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 3,
+      "seed": 1396083072,
+      "days": 6.884618055555555,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 4050518833,
+      "days": 39,
+      "rounds": 7,
+      "level": 54
+    },
+    {
+      "profile": 1,
+      "seed": 2409987298,
+      "days": 17.335069444444443,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 769455763,
+      "days": 10.4,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 3,
+      "seed": 3423891524,
+      "days": 6.632557870370371,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 1783359989,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 142828454,
+      "days": 18.006099537037038,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 2797264215,
+      "days": 10.2,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 1156732680,
+      "days": 6.759502314814815,
+      "rounds": 7,
+      "level": 50
+    },
+    {
+      "profile": 0,
+      "seed": 3811168441,
+      "days": 40,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 1,
+      "seed": 2170636906,
+      "days": 16.666666666666668,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 2,
+      "seed": 530105371,
+      "days": 11.205648148148148,
+      "rounds": 7,
+      "level": 51
+    },
+    {
+      "profile": 3,
+      "seed": 3184541132,
+      "days": 7,
+      "rounds": 7,
+      "level": 52
+    },
+    {
+      "profile": 0,
+      "seed": 1544009597,
+      "days": 40,
+      "rounds": 7,
+      "level": 56
+    },
+    {
+      "profile": 1,
+      "seed": 4198445358,
+      "days": 17.333333333333332,
+      "rounds": 7,
+      "level": 55
+    },
+    {
+      "profile": 2,
+      "seed": 2557913823,
+      "days": 10.8,
+      "rounds": 7,
+      "level": 53
+    },
+    {
+      "profile": 3,
+      "seed": 917382288,
+      "days": 6.633414351851852,
+      "rounds": 7,
+      "level": 51
+    }
+  ]
+}

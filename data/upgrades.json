@@ -1,0 +1,392 @@
+[
+  {
+    "id": "glove",
+    "name": "點擊手套",
+    "equipment": null,
+    "prices": [
+      "300",
+      "2000",
+      "40000",
+      "3000000",
+      "200000000",
+      "10000000000",
+      "500000000000",
+      "30000000000000",
+      "2000000000000000",
+      "100000000000000000"
+    ],
+    "effects": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "icons": [
+      "assets/image/upgrade/glove/glove_01.png",
+      "assets/image/upgrade/glove/glove_02.png",
+      "assets/image/upgrade/glove/glove_03.png",
+      "assets/image/upgrade/glove/glove_04.png",
+      "assets/image/upgrade/glove/glove_05.png",
+      "assets/image/upgrade/glove/glove_06.png",
+      "assets/image/upgrade/glove/glove_07.png",
+      "assets/image/upgrade/glove/glove_08.png",
+      "assets/image/upgrade/glove/glove_09.png",
+      "assets/image/upgrade/glove/glove_10.png"
+    ]
+  },
+  {
+    "id": "fur",
+    "name": "黑炭的毛",
+    "equipment": "doll",
+    "prices": [
+      "50",
+      "200",
+      "800",
+      "2000",
+      "5000",
+      "10000",
+      "20000",
+      "40000",
+      "80000",
+      "160000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "🐾"
+    ]
+  },
+  {
+    "id": "potion",
+    "name": "魔力藥水",
+    "equipment": "wand",
+    "prices": [
+      "2500",
+      "10000",
+      "40000",
+      "100000",
+      "250000",
+      "500000",
+      "1000000",
+      "2000000",
+      "4000000",
+      "8000000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "assets/image/upgrade/potion/potion_43.png",
+      "assets/image/upgrade/potion/potion_44.png",
+      "assets/image/upgrade/potion/potion_45.png",
+      "assets/image/upgrade/potion/potion_46.png",
+      "assets/image/upgrade/potion/potion_47.png",
+      "assets/image/upgrade/potion/potion_48.png",
+      "assets/image/upgrade/potion/potion_49.png",
+      "assets/image/upgrade/potion/potion_50.png",
+      "assets/image/upgrade/potion/potion_51.png",
+      "assets/image/upgrade/potion/potion_52.png"
+    ]
+  },
+  {
+    "id": "slots",
+    "name": "多重戒指欄位",
+    "equipment": "ring",
+    "prices": [
+      "250000",
+      "1000000",
+      "4000000",
+      "10000000",
+      "25000000",
+      "50000000",
+      "100000000",
+      "200000000",
+      "400000000",
+      "800000000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "assets/image/upgrade/ring/ring_003.png",
+      "assets/image/upgrade/ring/ring_004.png",
+      "assets/image/upgrade/ring/ring_005.png",
+      "assets/image/upgrade/ring/ring_006.png",
+      "assets/image/upgrade/ring/ring_008.png",
+      "assets/image/upgrade/ring/ring_009.png",
+      "assets/image/upgrade/ring/ring_011.png",
+      "assets/image/upgrade/ring/ring_012.png",
+      "assets/image/upgrade/ring/ring_013.png",
+      "assets/image/upgrade/ring/ring_014.png"
+    ]
+  },
+  {
+    "id": "drill",
+    "name": "採集加速",
+    "equipment": "mine",
+    "prices": [
+      "25000000",
+      "100000000",
+      "400000000",
+      "1000000000",
+      "2500000000",
+      "5000000000",
+      "10000000000",
+      "20000000000",
+      "40000000000",
+      "80000000000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "⛏"
+    ]
+  },
+  {
+    "id": "workers",
+    "name": "黑炭的蝙蝠員工",
+    "equipment": "coal",
+    "prices": [
+      "600000000",
+      "2400000000",
+      "9600000000",
+      "24000000000",
+      "60000000000",
+      "120000000000",
+      "240000000000",
+      "480000000000",
+      "960000000000",
+      "1920000000000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "🦇"
+    ]
+  },
+  {
+    "id": "fans",
+    "name": "粉絲俱樂部",
+    "equipment": "live",
+    "prices": [
+      "12000000000",
+      "48000000000",
+      "192000000000",
+      "480000000000",
+      "1200000000000",
+      "2400000000000",
+      "4800000000000",
+      "9600000000000",
+      "19200000000000",
+      "38400000000000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "💖"
+    ]
+  },
+  {
+    "id": "chicken",
+    "name": "金黃酥脆大雞腿",
+    "equipment": "newt",
+    "prices": [
+      "240000000000",
+      "960000000000",
+      "3840000000000",
+      "9600000000000",
+      "24000000000000",
+      "48000000000000",
+      "96000000000000",
+      "192000000000000",
+      "384000000000000",
+      "768000000000000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "🍗"
+    ]
+  },
+  {
+    "id": "bats",
+    "name": "蝙蝠小弟",
+    "equipment": "church",
+    "prices": [
+      "4800000000000",
+      "19200000000000",
+      "76800000000000",
+      "192000000000000",
+      "480000000000000",
+      "960000000000000",
+      "1920000000000000",
+      "3840000000000000",
+      "7680000000000000",
+      "15360000000000000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "📢"
+    ]
+  },
+  {
+    "id": "elf",
+    "name": "被綁架的聖誕妖精",
+    "equipment": "santa",
+    "prices": [
+      "96000000000000",
+      "384000000000000",
+      "1536000000000000",
+      "3840000000000000",
+      "9600000000000000",
+      "19200000000000000",
+      "38400000000000000",
+      "76800000000000000",
+      "153600000000000000",
+      "307200000000000000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "🧝"
+    ]
+  },
+  {
+    "id": "batel",
+    "name": "batel自研核心",
+    "equipment": "server",
+    "prices": [
+      "1920000000000000",
+      "7680000000000000",
+      "30720000000000000",
+      "76800000000000000",
+      "192000000000000000",
+      "384000000000000000",
+      "768000000000000000",
+      "1536000000000000000",
+      "3072000000000000000",
+      "6144000000000000000"
+    ],
+    "effects": [
+      1,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+    ],
+    "icons": [
+      "⚙"
+    ]
+  }
+]

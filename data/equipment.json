@@ -1,0 +1,120 @@
+[
+  {
+    "id": "doll",
+    "name": "Rluo玩偶",
+    "price": "10",
+    "base": "1",
+    "rate": "1.15",
+    "icons": [
+      "🧸"
+    ]
+  },
+  {
+    "id": "wand",
+    "name": "聖誕魔杖",
+    "price": "500",
+    "base": "10",
+    "rate": "1.10",
+    "icons": [
+      "assets/image/upgrade/wand/weapon_wand_01.png",
+      "assets/image/upgrade/wand/weapon_wand_03.png",
+      "assets/image/upgrade/wand/weapon_wand_07.png",
+      "assets/image/upgrade/wand/weapon_wand_11.png",
+      "assets/image/upgrade/wand/weapon_wand_12.png",
+      "assets/image/upgrade/wand/weapon_wand_13.png",
+      "assets/image/upgrade/wand/weapon_wand_14.png",
+      "assets/image/upgrade/wand/weapon_wand_15.png",
+      "assets/image/upgrade/wand/weapon_wand_16.png",
+      "assets/image/upgrade/wand/weapon_wand_17.png"
+    ]
+  },
+  {
+    "id": "ring",
+    "name": "魔法戒指",
+    "price": "50000",
+    "base": "85",
+    "rate": "1.11",
+    "icons": [
+      "💍"
+    ]
+  },
+  {
+    "id": "mine",
+    "name": "Padoru礦場",
+    "price": "5000000",
+    "base": "2000",
+    "rate": "1.12",
+    "icons": [
+      "assets/image/factory/mine/material_017.png",
+      "assets/image/factory/mine/material_018.png",
+      "assets/image/factory/mine/material_019.png",
+      "assets/image/factory/mine/material_020.png",
+      "assets/image/factory/mine/material_021.png",
+      "assets/image/factory/mine/material_022.png",
+      "assets/image/factory/mine/material_023.png",
+      "assets/image/factory/mine/material_024.png",
+      "assets/image/factory/mine/material_025.png",
+      "assets/image/factory/mine/material_026.png"
+    ]
+  },
+  {
+    "id": "coal",
+    "name": "黑炭工廠",
+    "price": "120000000",
+    "base": "50000",
+    "rate": "1.13",
+    "icons": [
+      "🐈‍⬛"
+    ]
+  },
+  {
+    "id": "live",
+    "name": "蝙蝠直播間",
+    "price": "2400000000",
+    "base": "1250000",
+    "rate": "1.14",
+    "icons": [
+      "🎙"
+    ]
+  },
+  {
+    "id": "newt",
+    "name": "糧食徵收螈",
+    "price": "48000000000",
+    "base": "30000000",
+    "rate": "1.15",
+    "icons": [
+      "🦎"
+    ]
+  },
+  {
+    "id": "church",
+    "name": "蝠音傳遞會",
+    "price": "960000000000",
+    "base": "750000000",
+    "rate": "1.16",
+    "icons": [
+      "📣"
+    ]
+  },
+  {
+    "id": "santa",
+    "name": "被綁架的聖誕老人",
+    "price": "19200000000000",
+    "base": "18000000000",
+    "rate": "1.17",
+    "icons": [
+      "🎅"
+    ]
+  },
+  {
+    "id": "server",
+    "name": "聖誕伺蝠器",
+    "price": "384000000000000",
+    "base": "450000000000",
+    "rate": "1.18",
+    "icons": [
+      "🖥"
+    ]
+  }
+]
