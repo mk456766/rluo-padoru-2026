@@ -76,24 +76,24 @@ test('minimum spacing starts on accepted taps only, including at time zero', () 
   const g = make()
   assert.ok(g.tap())
   assert.equal(g.tap(), false)
-  g.advance(66)
+  g.advance(49)
   assert.equal(g.tap(), false)
   g.advance(1)
   assert.ok(g.tap())
   assert.equal(g.s.life.clicks, 2)
   assert.ok(g.s.cash.eq(2))
 })
-test('continuous 100 Hz input awards one tap every 70 ms without pauses', () => {
+test('continuous 100 Hz input awards one tap every 50 ms without pauses', () => {
   const g = make()
   const accepted = []
   for (let t = 0; t < 10000; t += 10) {
     if (g.tap()) accepted.push(t)
     g.advance(10)
   }
-  assert.deepEqual(accepted, Array.from({ length: 143 }, (_, i) => i * 70))
-  assert.equal(g.s.life.maxCps, 15)
-  assert.equal(g.s.round.clicks, 143)
-  assert.ok(g.s.cash.eq(143))
+  assert.deepEqual(accepted, Array.from({ length: 200 }, (_, i) => i * 50))
+  assert.equal(g.s.life.maxCps, 20)
+  assert.equal(g.s.round.clicks, 200)
+  assert.ok(g.s.cash.eq(200))
   assert.ok(g.s.badges['097'])
 })
 test('10-second streak at 100 ms per tap', () => {

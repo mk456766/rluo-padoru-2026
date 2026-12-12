@@ -5,7 +5,7 @@
   "levelBonus": "0.05",
   "badgeBonus": "0.01",
   "clickRatio": "0.002",
-  "cps": 15,
+  "cps": 20,
   "offlineHours": 24,
   "milestones": [
     [
