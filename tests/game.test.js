@@ -96,6 +96,19 @@ test('continuous 100 Hz input awards one tap every 50 ms without pauses', () => 
   assert.ok(g.s.cash.eq(200))
   assert.ok(g.s.badges['097'])
 })
+test('097 requires ten consecutive seconds of eight accepted taps', () => {
+  const g = make()
+  for (let second = 0; second < 15; second++) {
+    const taps = second === 4 ? 7 : 8
+    for (let i = 0; i < taps; i++) {
+      assert.ok(g.tap())
+      assert.equal(g.tap(), false)
+      g.advance(125)
+    }
+    if (taps === 7) g.advance(125)
+    assert.equal(Boolean(g.s.badges['097']), second === 14)
+  }
+})
 test('10-second streak at 100 ms per tap', () => {
   const h = make()
   for (let i = 0; i < 100; i++) {

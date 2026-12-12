@@ -109,7 +109,7 @@ export class Game {
   }
   updateStreak(t) {
     while (this.interval !== null && t - this.interval >= 1000) {
-      if (this.inSecond >= 10) this.streak++
+      if (this.inSecond >= 8) this.streak++
       else {
         this.resetStreak()
         break

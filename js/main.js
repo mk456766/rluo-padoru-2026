@@ -663,21 +663,45 @@ document.addEventListener('click', (e) => {
     $('tooltip').hidden = true
     invoke(el.dataset.act)
   }
-  if (el.dataset.full) message(el.dataset.full + ' Padoru')
+  if (el.dataset.full && (e.pointerType === 'touch' || matchMedia('(hover:none)').matches)) {
+    showTooltip(el)
+    tooltipTimer = setTimeout(() => ($('tooltip').hidden = true), 2500)
+  }
+})
+let tooltipTimer
+document.addEventListener('pointerdown', () => {
+  if (tooltipTimer) {
+    clearTimeout(tooltipTimer)
+    tooltipTimer = undefined
+    $('tooltip').hidden = true
+  }
 })
 document.addEventListener('pointerover', (e) => {
   if (e.pointerType === 'touch' || modal.open || !g || !owner) return
   const el = e.target.closest('[data-full],.upgrade,.buy')
-  if (!el) return
+  if (el) showTooltip(el)
+})
+function showTooltip(el) {
+  clearTimeout(tooltipTimer)
+  tooltipTimer = undefined
   const tooltip = $('tooltip'),
     id = el.dataset.act?.split(':')[1]
-  tooltip.innerHTML = id ? info(g, equipment[id] || upgrades[id]) : el.dataset.full + ' Padoru'
+  tooltip.classList.toggle('number-tip', !id)
+  if (id) tooltip.innerHTML = info(g, equipment[id] || upgrades[id])
+  else tooltip.textContent = el.dataset.full + (['auto', 'avg'].includes(el.id) ? ' Padoru/s' : ' Padoru')
   tooltip.hidden = false
   const rect = el.getBoundingClientRect()
+  if (!id) {
+    const left = rect.left + (rect.width - tooltip.offsetWidth) / 2
+    tooltip.style.left = Math.max(5, Math.min(left, innerWidth - tooltip.offsetWidth - 5)) + 'px'
+    tooltip.style.top = (rect.top > tooltip.offsetHeight + 10 ? rect.top - tooltip.offsetHeight - 5 : rect.bottom + 5) + 'px'
+    return
+  }
   tooltip.style.left = Math.max(5, rect.left - tooltip.offsetWidth - 5) + 'px'
   tooltip.style.top = Math.max(5, Math.min(innerHeight - tooltip.offsetHeight - 5, rect.top)) + 'px'
-})
+}
 document.addEventListener('pointerout', (e) => {
+  if (e.pointerType === 'touch') return
   if (e.target.closest('.upgrade,.buy,[data-full]')) $('tooltip').hidden = true
 })
 document.addEventListener('keydown', (e) => {

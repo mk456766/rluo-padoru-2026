@@ -903,7 +903,7 @@
   {
     "id": "097",
     "name": "手指還好嗎？",
-    "description": "連續 10 秒，每秒至少有效點擊 10 次",
+    "description": "連續 10 秒，每秒至少有效點擊 8 次",
     "category": "隱藏成就",
     "kind": "secret",
     "hidden": true

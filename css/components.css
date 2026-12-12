@@ -158,6 +158,13 @@ dialog,
   font-size: 0.88rem;
   line-height: 1.6;
 }
+#tooltip.number-tip {
+  width: max-content;
+  max-width: min(95vw, 32rem);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  padding: 5px 10px;
+}
 #tooltip h3 {
   margin-top: 0;
 }

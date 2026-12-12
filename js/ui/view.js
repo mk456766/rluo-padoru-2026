@@ -1,4 +1,4 @@
-import { eq, ups, txt, goals, B, related, rewards, D } from '../core/data.js'
+import { eq, equipment, ups, txt, goals, B, related, rewards, D } from '../core/data.js'
 import { quote, prestige, raw, milestone } from '../core/economy.js'
 import { progress } from '../systems/achievements.js'
 import { format, date, time } from '../utils/format.js'
@@ -183,6 +183,7 @@ export function info(g, item) {
         : e.effects[i] + ' 倍'
     return (
       content +
+      row('影響對象', e.equipment ? equipment[e.equipment].name + '的每秒產量' : '每次點擊收益') +
       row('目前等級', l + ' / 10') +
       row('目前效果', effect(l)) +
       (l === 10 ? '已滿級' : row('下一級', effect(l + 1)) + row('價格', fmt(e.prices[l]) + ' Padoru'))
