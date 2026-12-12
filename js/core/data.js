@@ -8,8 +8,8 @@ const load = async (name) => {
   if (!res.ok) throw Error(name + ' 載入失敗')
   return res.json()
 }
-export const [eq, ups, goals, B, events, txt] = await Promise.all(
-  ['equipment', 'upgrades', 'achievements', 'balance', 'events', 'texts'].map(load),
+export const [eq, ups, goals, B, events, txt, skillText] = await Promise.all(
+  ['equipment', 'upgrades', 'achievements', 'balance', 'events', 'texts', 'skills'].map(load),
 )
 export const rewards = events.rewards
 export const groups = Object.groupBy

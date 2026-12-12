@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/layout.css" />
     <link rel="stylesheet" href="./css/animations.css" />
+    <link rel="stylesheet" href="./css/tree.css" />
   </head>
   <body>
     <header>
@@ -22,12 +23,14 @@
     <main>
       <section id="stage">
         <canvas id="sky" aria-hidden="true"></canvas>
+        <button id="mutation" data-act="mutation" hidden></button>
         <div id="score">
           <div class="money"><i class="coin"></i><strong id="cash">0</strong></div>
           <div class="unit">Padoru</div>
           <div id="speed">每秒生產 <b id="auto">0</b> <span></span> 每次點擊 <b id="tap">1</b></div>
           <small>近 10 秒平均 <b id="avg">0</b> /s</small>
           <div id="buffs"></div>
+          <div id="combo" hidden></div>
         </div>
         <button id="hero" aria-label="點擊 Padoru">
           <img draggable="false" src="./assets/padoru.png" alt="Padoru" />

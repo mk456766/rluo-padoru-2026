@@ -3,6 +3,7 @@ import { chromium, firefox, webkit } from 'playwright'
 import { server } from '../tools/server.js'
 import { Game, fresh } from '../js/core/game.js'
 import { encode } from '../js/storage/save.js'
+import { nodes } from '../js/core/skills.js'
 import { D } from '../js/core/data.js'
 const srv = server()
 await new Promise((r) => srv.listen(0, '127.0.0.1', r))
@@ -13,7 +14,7 @@ const browser = await { chromium, firefox, webkit }[engine].launch(
 )
 const errors = []
 const context = await browser.newContext({ viewport: { width: 1280, height: 720 } })
-context.on('page', (page) => {
+function observe(page) {
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => {
     if (['error', 'warning'].includes(m.type())) errors.push(m.text())
@@ -22,7 +23,8 @@ context.on('page', (page) => {
     if (r.status() >= 400) errors.push(r.url())
   })
   page.setDefaultTimeout(10000)
-})
+}
+context.on('page', observe)
 const page = await context.newPage()
 const shot = async (name) => {
   await page.waitForTimeout(250)
@@ -36,7 +38,8 @@ const click = (sel) => page.locator(sel).first().click()
 const act = (key) => click('[data-act="' + key + '"]:visible')
 async function ready(p = page) {
   await p.waitForFunction(
-    () => window.render_game_to_text?.() && JSON.parse(window.render_game_to_text()).screen === 'game',
+    () =>
+      window.render_game_to_text?.() && JSON.parse(window.render_game_to_text()).screen === 'game',
   )
 }
 const hide = () => page.keyboard.press('Escape')
@@ -113,6 +116,79 @@ try {
   await hide()
   await act('help')
   await hide()
+  const built = new Game()
+  built.s.history = Array.from({ length: 12 }, (_, i) => ({
+    at: built.s.wall,
+    active: 0,
+    duration: 1,
+    income: '0',
+    clicks: 0,
+    before: i,
+    gain: 1,
+    after: i + 1,
+  }))
+  built.s.level = 12
+  for (const id of Object.keys(built.s.u)) built.s.u[id] = 10
+  built.earn('prizes', new D('1e24'))
+  await loadSave(built.s)
+  await act('prestige')
+  await act('confirm')
+  await page.waitForSelector('[data-act="startRound"]')
+  for (const id of ['digits', 'night', 'bat', 'mutation', 'memory', 'legacy', 'start']) {
+    await act('node:' + id)
+    await act('invest:' + id)
+    if (id === 'mutation') await act('unlock:' + id)
+  }
+  await act('preset')
+  await page.fill('#slot0', '異變流')
+  await act('storeBuild:0')
+  await act('preset')
+  await act('resetSkills')
+  assert.equal((await state()).points, 13)
+  await act('preset')
+  await act('useBuild:0')
+  assert.equal((await state()).points, 4)
+  await act('startRound')
+  await page.waitForSelector('[data-act=begin]')
+  const mutation = (await state()).mutation
+  await shot('mutation')
+  await page.reload()
+  await page.waitForSelector('[data-act=begin]')
+  assert.equal((await state()).mutation, mutation)
+  await act('begin')
+  await ready()
+  assert.equal((await state()).cash, '400000')
+  await page.reload()
+  await ready()
+  assert.equal((await state()).cash, '400000')
+  assert.ok((await state()).buffs.start)
+  const afk = new Game()
+  afk.s.history = built.s.history
+  afk.s.level = 12
+  afk.s.n.doll = 1
+  for (const id of ['sleep', 'holiday', 'gift', 'shift', 'rested', 'guard']) afk.invest(id)
+  afk.s.wall -= 8 * 3600000
+  await act('save')
+  await page.fill('#code', await encode(JSON.stringify(afk.s)))
+  await act('import')
+  await act('confirmImport')
+  await page.waitForSelector('#content:has-text("黑炭帶回")')
+  await shot('offline')
+  assert.match(await page.textContent('#content'), /16 個罐頭/)
+  await hide()
+  const mastery = new Game()
+  mastery.s.history = Array.from({ length: 73 }, () => built.s.history[0])
+  mastery.s.level = 73
+  mastery.s.win = { at: mastery.s.wall, elapsed: 0, active: 0, count: 50, income: '0' }
+  for (const n of nodes) for (let i = 0; i < n.max; i++) assert.ok(mastery.invest(n.id))
+  await loadSave(mastery.s)
+  await page.keyboard.press('t')
+  await page.waitForSelector('.coreTree.complete')
+  assert.equal((await state()).cap, 56)
+  assert.equal((await state()).points, 1)
+  assert.equal(await page.locator('.node.capped').count(), 36)
+  await shot('mastery')
+  await hide()
   const full = new Game()
   Object.keys(full.s.n).forEach((k) => (full.s.n[k] = 1))
   Object.keys(full.s.u).forEach((k) => (full.s.u[k] = 10))
@@ -126,6 +202,19 @@ try {
   await page.waitForSelector('.celebrate')
   assert.equal((await state()).level, 56)
   assert.equal((await state()).counts.doll, 0)
+  await hide()
+  await page.waitForSelector('[data-act="startRound"]')
+  await shot('draft')
+  await act('node:hand')
+  await act('invest:hand')
+  await page.reload()
+  await page.waitForSelector('[data-act="startRound"]')
+  assert.equal((await state()).build.hand, 1)
+  await act('startRound')
+  await ready()
+  assert.equal((await state()).cap, 9)
+  await page.keyboard.press('t')
+  await shot('tree')
   await hide()
   const second = await context.newPage()
   await second.goto(url)
@@ -245,11 +334,12 @@ try {
     hasTouch: true,
     viewport: { width: 390, height: 844 },
   })
+  observe(mobile)
   await mobile.goto(url + 'demo/')
   await ready(mobile)
   await mobile.tap('#cash')
   assert.equal(await mobile.isVisible('#modal'), false)
-  assert.equal(await mobile.isVisible('#tooltip'), true)
+  await mobile.waitForSelector('#tooltip', { state: 'visible', timeout: 2000 })
   await mobile.waitForSelector('#tooltip', { state: 'hidden', timeout: 4000 })
   for (let i = 0; i < 10; i++) {
     if (i) await mobile.waitForTimeout(85)
@@ -261,6 +351,21 @@ try {
   await mobile.waitForSelector('#modal[open]')
   assert.match(await mobile.textContent('#modal'), /Rluo玩偶的每秒產量/)
   assert.equal((await state(mobile)).counts.doll, 1)
+  await mobile.tap('#modal [data-act=close]')
+  await mobile.tap('#tabs [data-act=prestige]')
+  await mobile.tap('[data-act=tree]')
+  await mobile.waitForSelector('.branchCards img')
+  await mobile.waitForFunction(() =>
+    [...document.querySelectorAll('.branchCards img')].every((x) => x.complete && x.naturalWidth),
+  )
+  await mobile.screenshot({ path: '/tmp/' + engine + '-pad-mobile.png' })
+  await mobile.tap('[data-act="branch:5"]')
+  await mobile.waitForSelector('[data-act="node:mutation"]')
+  await mobile.screenshot({ path: '/tmp/' + engine + '-pad-single.png' })
+  await mobile.tap('[data-act="node:mutation"]')
+  await mobile.locator('.skillDetail').filter({ hasText: '聖誕異變' }).waitFor()
+  await mobile.screenshot({ path: '/tmp/' + engine + '-pad-branch.png' })
+  assert.match(await mobile.textContent('.skillDetail'), /聖誕異變/)
   await mobile.close()
   console.log(engine, browser.version(), url, 'OK', errors)
   assert.deepEqual(errors, [])

@@ -1,14 +1,24 @@
+import { spent, summary, mutations } from '../core/skills.js'
+import { skillStats } from './tree.js'
 import { eq, equipment, ups, txt, goals, B, related, rewards, D } from '../core/data.js'
-import { quote, prestige, raw, milestone } from '../core/economy.js'
+import {
+  quote,
+  prestige,
+  rates,
+  milestoneFactor,
+  upgradeFactor,
+  upgradeCost,
+  gloveRatio,
+  clickValue,
+  prestigeFactor,
+} from '../core/economy.js'
 import { progress } from '../systems/achievements.js'
 import { format, date, time } from '../utils/format.js'
 import { image, icon } from './art.js'
 export const $ = (id) => document.getElementById(id)
 export const pages = ['stats', 'badges', 'prestige', 'settings', 'save', 'help']
-export const button = (act, label, cls = '') =>
-  `<button class="${cls}" data-act="${act}">${label}</button>`
-export const row = (key, value) => `<div class="row"><span>${key}</span><b>${value}</b></div>`
-export const actions = (...all) => '<div class="actions">' + all.join('') + '</div>'
+export { button, actions, row } from './controls.js'
+import { button, actions, row } from './controls.js'
 export const title = (name, html) => {
   $('tooltip').hidden = true
   $('title').textContent = name
@@ -26,9 +36,14 @@ export function setup() {
   document.querySelector('nav').innerHTML = menu()
   $('upIcon').innerHTML = icon('up')
   $('shopIcon').innerHTML = icon('shop')
-  $('batch').innerHTML = batches.map((k) => button('batch:' + k, k === 'max' ? k : k + 'x')).join('')
+  $('batch').innerHTML = batches
+    .map((k) => button('batch:' + k, k === 'max' ? k : k + 'x'))
+    .join('')
   $('grid').innerHTML = ups
-    .map((u) => `<button hidden class="upgrade" data-act="up:${u.id}" aria-label="${u.name}"></button>`)
+    .map(
+      (u) =>
+        `<button hidden class="upgrade" data-act="up:${u.id}" aria-label="${u.name}"></button>`,
+    )
     .join('')
   $('items').innerHTML = eq
     .map(
@@ -61,7 +76,7 @@ export function hint(g) {
   if (!s.settings.tutorial) return -1
   const choices = [
     !s.life.clicks && !s.n.doll,
-    s.cash.gte(eq[0].price) && !s.n.doll,
+    quote(s, eq[0], '1').qty && !s.n.doll,
     s.n.doll,
     ups.some((u) => available(s, u)),
     s.gold.visible,
@@ -70,7 +85,7 @@ export function hint(g) {
   return [4, 5, 0, 1, 2, 3].find((i) => choices[i] && !s.tips.includes(i)) ?? -1
 }
 function available(s, u) {
-  return (!u.equipment || s.n[u.equipment]) && s.u[u.id] < 10 && s.cash.gte(u.prices[s.u[u.id]])
+  return (!u.equipment || s.n[u.equipment]) && s.u[u.id] < 10 && s.cash.gte(upgradeCost(s, u))
 }
 export function render(g) {
   const s = g.s,
@@ -78,10 +93,26 @@ export function render(g) {
     r = g.r,
     fmt = (x) => format(x, o.format)
   document.body.classList.toggle('reduced', o.reduced)
-  document.body.classList.toggle('golden', !!s.completed && o.golden)
+  document.body.classList.toggle('golden', !!(s.completed || s.legacyCompleted) && o.golden)
   number('cash', s.cash, s, true)
   number('auto', r.auto, s)
-  number('tap', r.tap, s)
+  number('tap', clickValue(s, r), s)
+  $('combo').hidden = !(s.build.speed || s.build.chorus)
+  $('combo').textContent =
+    (s.build.speed
+      ? '連擊 ' +
+        s.combo +
+        ' · +' +
+        s.combo * s.build.speed +
+        '% ' +
+        (s.combo === 50 && s.build.rhythm ? '致命節奏 ×1.5' : '')
+      : '') + (s.build.chorus ? ' ✦ ' + s.charge + '/100' : '')
+  $('mutation').hidden = !s.mutation
+  if (s.mutation) {
+    const m = mutations[s.mutation]
+    $('mutation').textContent = m[3]
+    $('mutation').title = m[0]
+  }
   number('avg', g.average(), s)
   $('cash').classList.toggle('long', $('cash').textContent.length > 3)
   $('cash').style.fontSize = $('cash').textContent.length > 12 ? 'clamp(14px,4cqw,36px)' : ''
@@ -91,21 +122,29 @@ export function render(g) {
   html(
     $('meter'),
     p.ready
-      ? (p.gain === B.cap ? '本輪已達上限' : '可轉生') + ' +' + p.gain
+      ? (p.gain === p.cap ? '本輪已達上限' : '可轉生') + ' +' + p.gain
       : p.count === 110
         ? '尚缺 ' + fmt(p.missing)
         : '升級進度 ' + p.count + ' / 110',
   )
+  const remaining = s.history.length - spent(s.build),
+    remind = remaining > 0 && spent(s.build) < 72
   for (const el of document.querySelectorAll('[data-act="prestige"]')) {
+    if (el.closest('nav')) el.dataset.points = remind ? String(remaining) : ''
     el.classList.toggle('ready', p.ready)
-    if (el.id === 'rebirth' || el.closest('#tabs')) html(el, p.ready ? '轉生 +' + p.gain : '轉生')
+    if (el.id === 'rebirth' || el.closest('#tabs'))
+      html(el, (p.ready ? '轉生 +' + p.gain : '轉生') + (remind ? ' · ' + remaining + '點' : ''))
   }
   html(
     $('buffs'),
     Object.entries(s.buffs)
       .map(
         ([id, t]) =>
-          '<small>' + rewards.find((e) => e.id === id).name + ' ' + Math.ceil(t / 1000) + 's</small>',
+          '<small>' +
+          (rewards.find((e) => e.id === id)?.name ?? (id === 'start' ? '快速起步' : '精神飽滿')) +
+          ' ' +
+          Math.ceil(t / 1000) +
+          's</small>',
       )
       .join(''),
   )
@@ -141,7 +180,7 @@ export function render(g) {
       el,
       image(u, s) +
         (solo
-          ? `<div>${u.name}<br><small>Lv.${l} · 提升點擊收益</small></div><b>${l === 10 ? 'MAX' : fmt(u.prices[l]) + ' Padoru'}</b>`
+          ? `<div>${u.name}<br><small>Lv.${l} · 提升點擊收益</small></div><b>${l === 10 ? 'MAX' : fmt(upgradeCost(s, u)) + ' Padoru'}</b>`
           : '<small>' + (l === 10 ? 'MAX' : l) + '</small>'),
     )
   })
@@ -154,6 +193,16 @@ export function render(g) {
     if (el.hidden) return
     last = e
     const q = quote(s, e)
+    // Only recompute a purchase preview when output or the affordable batch changes.
+    if (el._rates !== r || el._qty !== q.qty) {
+      el._rates = r
+      el._qty = q.qty
+      el._drop = null
+      if (q.qty && s.build.digits) {
+        const after = rates({ ...s, n: { ...s.n, [e.id]: s.n[e.id] + q.qty } }).auto
+        if (after.lt(r.auto)) el._drop = after.minus(r.auto)
+      }
+    }
     const cost =
       o.batch === 'max'
         ? '可購買 ' + q.qty + ' 個'
@@ -164,7 +213,7 @@ export function render(g) {
     btn.title = format(q.display, 'full') + ' Padoru'
     html(
       btn,
-      `<div class="art">${image(e, s)}</div><div class="details"><span>${e.name}</span><span class="price"><i class="coin"></i>${cost}</span><small>每秒生產 ${fmt(r.parts[e.id])}</small></div><strong>${s.n[e.id]}</strong>`,
+      `<div class="art">${image(e, s)}</div><div class="details"><span>${e.name}</span><span class="price"><i class="coin"></i>${cost}</span><small>每秒生產 ${fmt(r.parts[e.id])}${el._drop ? '<span class="loss">購買後 ' + fmt(el._drop) + '/s</span>' : ''}</small></div><strong>${s.n[e.id]}</strong>`,
     )
   })
   html($('shopFoot'), last === eq.at(-1) ? '' : '🔒 購買 1 個' + last.name + ' 解鎖下一種設備')
@@ -179,34 +228,45 @@ export function info(g, item) {
     const l = s.u[e.id]
     const effect = (i) =>
       e.id === 'glove'
-        ? e.effects[i] + ' + 每秒產量的 ' + (i * Number(B.clickRatio) * 100).toFixed(1) + '%'
-        : e.effects[i] + ' 倍'
+        ? e.effects[i] + ' + 每秒產量的 ' + (i * Number(gloveRatio(s)) * 100).toFixed(1) + '%'
+        : upgradeFactor(s, equipment[e.equipment], i) + ' 倍'
     return (
       content +
       row('影響對象', e.equipment ? equipment[e.equipment].name + '的每秒產量' : '每次點擊收益') +
       row('目前等級', l + ' / 10') +
       row('目前效果', effect(l)) +
-      (l === 10 ? '已滿級' : row('下一級', effect(l + 1)) + row('價格', fmt(e.prices[l]) + ' Padoru'))
+      (l === 10
+        ? '已滿級'
+        : row('下一級', effect(l + 1)) + row('價格', fmt(upgradeCost(s, e)) + ' Padoru'))
     )
   }
   const n = s.n[e.id],
     l = s.u[related[e.id].id],
     q = quote(s, e)
   const mult = r.mult
+    .times(s.buffs.start ? 3 : 1)
+    .times(s.buffs.rested ? 2 : 1)
     .times(s.buffs.all ? rewards.find((x) => x.id === 'all').factor : 1)
     .times(s.buffs.cat && s.target === e.id ? rewards.find((x) => x.id === 'cat').factor : 1)
-  const gain = raw(e, n + q.qty, l)
-    .times(mult)
-    .minus(r.parts[e.id])
+  const gain = rates({ ...s, n: { ...s.n, [e.id]: n + q.qty } }).auto.minus(r.auto)
   return (
     content +
-    row('每個每秒', fmt(new D(e.base).times(related[e.id].effects[l]).times(milestone(n)).times(mult))) +
-    row('產量占比', r.auto.isZero() ? '0%' : r.parts[e.id].times(100).div(r.auto).toFixed(2) + '%') +
-    row('升級 × 里程碑', related[e.id].effects[l] + ' × ' + milestone(n)) +
+    row(
+      '每個每秒',
+      fmt(n ? r.parts[e.id].div(n) : rates({ ...s, n: { ...s.n, [e.id]: 1 } }).parts[e.id]),
+    ) +
+    row(
+      '產量占比',
+      r.auto.isZero() ? '0%' : r.parts[e.id].times(100).div(r.auto).toFixed(2) + '%',
+    ) +
+    row('升級 × 里程碑', upgradeFactor(s, e, l) + ' × ' + milestoneFactor(s, n)) +
     row('轉生 × 成就 × 限時', r.t + ' × ' + r.a + ' × ' + mult.div(r.mult)) +
     row('下一里程碑', B.milestones.find(([k]) => k > n)?.[0] ?? '已達最高') +
     row('實購數量 / 費用', q.qty + ' / ' + fmt(q.cost)) +
-    row('增加每秒產量', fmt(gain)) +
+    row(
+      '全體每秒產量變化',
+      gain.lt(0) ? '<span style="color:#ff8392">' + fmt(gain) + '</span>' : fmt(gain),
+    ) +
     row('預估回本', gain.gt(0) ? fmt(q.cost.div(gain)) + ' 秒' : '—')
   )
 }
@@ -230,7 +290,7 @@ export function stats(g) {
     ['missed', '錯過'],
   ]
   return (
-    (s.completed && s.settings.golden ? '<h3>🏆 Padoru 收藏大師</h3>' : '') +
+    ((s.completed || s.legacyCompleted) && s.settings.golden ? '<h3>🏆 Padoru 收藏大師</h3>' : '') +
     row('開始遊戲', date(s.start)) +
     row('經過時間', time(s.wall - s.start)) +
     row('當前餘額', f(s.cash.floor())) +
@@ -249,11 +309,16 @@ export function stats(g) {
     ) +
     row(
       '成就完成度 / 加成',
-      Object.keys(s.badges).length + '% / +' + Object.keys(s.badges).length + '%',
+      ((100 * Object.keys(s.badges).length) / goals.length).toFixed(1) +
+        '% / +' +
+        Object.keys(s.badges).length +
+        '%',
     ) +
     row('首次通關', date(s.win?.at)) +
     (s.win ? winStats(s) : '') +
+    (s.legacyCompleted ? row('首版全成就', date(s.legacyCompleted)) : '') +
     row('全成就', date(s.completed)) +
+    skillStats(s) +
     actions(button('history', '歷次轉生'), button('purchased', '本輪升級'))
   )
 }
@@ -270,14 +335,27 @@ export function prestigeView(g) {
     s = g.s,
     fmt = (x) => format(x, s.settings.format)
   return (
-    '<p>升滿 110 級並可取得至少 1 級後才能轉生。每次最多提升 8 級，剩餘進度全數保留。</p>' +
+    '<p>升滿 110 級並可取得至少 1 級後才能轉生。每次取得 1 點技能點，剩餘進度全數保留。</p>' +
+    row('單次升級上限', p.cap + ' 級') +
+    row(
+      '基礎／非終極／終極',
+      s.win
+        ? '8 ／ +' +
+            (summary(s.build).unlocked - summary(s.build).ultimate) +
+            ' ／ +' +
+            3 * summary(s.build).ultimate
+        : '8 級 · 通關後突破',
+    ) +
     row('升級進度', p.count + ' / 110') +
     row('本輪產量', fmt(s.round.income)) +
     row('上輪保留', fmt(s.bank)) +
     row('轉生等級', s.level + ' → ' + (s.level + p.gain) + ' （+' + p.gain + '）') +
-    row('永久加成', '+' + s.level * 5 + '% → +' + (s.level + p.gain) * 5 + '%') +
+    row(
+      '轉生倍率（沿用配置）',
+      g.r.t + '× → ' + prestigeFactor(s, s.level + p.gain, s.history.length + 1) + '×',
+    ) +
     row('結算後保留', fmt(p.rest)) +
-    (p.gain === B.cap ? '<h3>已達單次上限</h3>' : !p.gain ? row('尚缺產量', fmt(p.missing)) : '') +
+    (p.gain === p.cap ? '<h3>已達單次上限</h3>' : !p.gain ? row('尚缺產量', fmt(p.missing)) : '') +
     '<p>確認後將重置餘額、設備、升級、里程碑與限時增益。</p>'
   )
 }
@@ -301,8 +379,11 @@ export function badges(g, filter, category, selected) {
         '<br>' +
         (done ? date(done) : format(progress(s, item, g.r)) + ' / ' + format(item.goal))
   return (
-    row('已解鎖 ' + num + ' / 100', num + '% · 永久產量 +' + num + '%') +
-    `<div class="track"><div style="width:${num}%"></div></div>` +
+    row(
+      '已解鎖 ' + num + ' / ' + goals.length,
+      ((100 * num) / goals.length).toFixed(1) + '% · 永久產量 +' + num + '%',
+    ) +
+    `<div class="track"><div style="width:${(100 * num) / goals.length}%"></div></div>` +
     actions(
       ...['全部', '已取得', '未取得', '隱藏成就'].map((n, i) =>
         button('filter:' + i, n, i === filter ? 'selected' : ''),
@@ -310,7 +391,10 @@ export function badges(g, filter, category, selected) {
     ) +
     '<select aria-label="成就分類" id="category">' +
     ['', ...new Set(goals.map((x) => x.category))]
-      .map((n) => `<option value="${n}" ${n === category ? 'selected' : ''}>${n || '全部分類'}</option>`)
+      .map(
+        (n) =>
+          `<option value="${n}" ${n === category ? 'selected' : ''}>${n || '全部分類'}</option>`,
+      )
       .join('') +
     '</select>' +
     '<p class="badgeDetail">' +
@@ -325,7 +409,7 @@ export function badges(g, filter, category, selected) {
           : hide
             ? 0
             : Math.min(100, (+progress(s, a, g.r) / Number(a.goal)) * 100)
-        const art = ['👆', '🪙', '⚡', '🎁', '⭐', '♻', '🔔', '🦇'][
+        const art = ['👆', '🪙', '⚡', '🎁', '⭐', '♻', '🔔', '🦇', '🎄'][
           [...new Set(goals.map((x) => x.kind))].indexOf(a.kind)
         ]
         return button(
@@ -367,7 +451,7 @@ export function options(s) {
   }
   return (
     Object.keys(names)
-      .filter((k) => k !== 'golden' || s.completed)
+      .filter((k) => k !== 'golden' || s.completed || s.legacyCompleted)
       .map((k) => {
         const v = s.settings[k]
         return (
@@ -375,7 +459,9 @@ export function options(s) {
           (choices[k]
             ? `<select data-opt="${k}">` +
               Object.entries(choices[k])
-                .map(([id, n]) => `<option value="${id}" ${v === id ? 'selected' : ''}>${n}</option>`)
+                .map(
+                  ([id, n]) => `<option value="${id}" ${v === id ? 'selected' : ''}>${n}</option>`,
+                )
                 .join('') +
               '</select>'
             : typeof v === 'number'

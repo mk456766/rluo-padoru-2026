@@ -1,3 +1,4 @@
+import { skillState, validBuild, mutations } from '../core/skills.js'
 import { fresh } from '../core/game.js'
 import { D, settings, goals, eq, B } from '../core/data.js'
 const valid = (ok) => {
@@ -11,12 +12,107 @@ function amount(x) {
   return new D(x)
 }
 // Version 1 is the first released schema. Register one-step upgrades here.
-const migrations = new Map()
+const migrations = new Map([
+  [
+    1,
+    (s) => {
+      valid(Array.isArray(s.history) && s.buffs && s.completed !== undefined)
+      Object.assign(s, JSON.parse(JSON.stringify(skillState())))
+      s.legacyCompleted = s.completed
+      s.completed = null
+      for (const [id, left] of Object.entries(s.buffs)) {
+        valid(['cat', 'all', 'burst'].includes(id))
+        s.segments[id] = [{ left, span: left, extended: false }]
+      }
+    },
+  ],
+])
+const validMutation = (k) => k === null || (typeof k === 'string' && Object.hasOwn(mutations, k))
+function validateSkills(s) {
+  const budget = s.history.length
+  valid(['play', 'draft', 'reveal'].includes(s.phase) && validMutation(s.mutation))
+  valid(validBuild(s.build, budget) && validBuild(s.opening, budget))
+  valid(s.phase === 'draft' ? validBuild(s.draft, budget) : s.draft === null)
+  valid(s.phase !== 'reveal' || (s.build.mutation && s.mutation))
+  if (s.phase !== 'play') {
+    valid(budget > 0 && s.cash.isZero() && s.round.income.isZero() && s.round.spent.isZero())
+    valid(
+      Object.values(s.n).every((n) => n === 0) &&
+        Object.values(s.u).every((n) => n === 0) &&
+        !Object.keys(s.buffs).length,
+    )
+  }
+  valid(
+    !s.mutation ||
+      (s.build.mutation && s.phase !== 'draft' && (s.mutation !== 'swarm' || s.build.bat)),
+  )
+  valid(typeof s.washed === 'boolean' && typeof s.resetDraft === 'boolean')
+  valid(natural(s.combo) && s.combo <= 50 && natural(s.charge) && s.charge < 100)
+  valid(s.legacyCompleted === null || natural(s.legacyCompleted))
+  valid(
+    s.mastery === null ||
+      ['at', 'elapsed', 'active', 'count', 'level'].every((k) => natural(s.mastery[k])),
+  )
+  valid(
+    Array.isArray(s.presets) &&
+      s.presets.length === 3 &&
+      s.presets.every(
+        (p) =>
+          p === null ||
+          (typeof p.name === 'string' && p.name.length <= 48 && validBuild(p.build, budget)),
+      ),
+  )
+  s.inheritance = amount(s.inheritance)
+  const r = s.records
+  for (const [k, v] of Object.entries(skillState().records)) {
+    if (typeof v === 'number') valid(natural(r[k]))
+    if (D.isDecimal(v)) r[k] = amount(r[k])
+  }
+  valid(Array.isArray(r.cans) && r.cans.length === 4 && r.cans.every(natural))
+  valid(Object.keys(mutations).every((k) => natural(r.mutations[k])))
+  valid(s.segments && typeof s.segments === 'object' && !Array.isArray(s.segments))
+  for (const id of new Set([...Object.keys(s.segments), ...Object.keys(s.buffs)])) {
+    if (['rested', 'start'].includes(id)) {
+      valid(!s.segments[id])
+      continue
+    }
+    const q = s.segments[id]
+    valid(
+      Array.isArray(q) &&
+        q.length &&
+        q.every(
+          (p) =>
+            natural(p.left) &&
+            p.left > 0 &&
+            natural(p.span) &&
+            p.span > 0 &&
+            typeof p.extended === 'boolean' &&
+            p.left <= p.span * (p.extended ? 3 : 1),
+        ),
+    )
+    valid(q.reduce((a, p) => a + p.left, 0) === s.buffs[id])
+  }
+  for (const [i, h] of s.history.entries())
+    if (h.opening !== undefined) {
+      valid(validBuild(h.opening, i) && validBuild(h.ending, i) && validMutation(h.mutation))
+      valid(
+        natural(h.cap) &&
+          h.cap >= 8 &&
+          h.cap <= 56 &&
+          h.gain > 0 &&
+          h.gain <= h.cap &&
+          h.points === 1 &&
+          typeof h.washed === 'boolean',
+      )
+      amount(h.inheritance)
+    }
+}
+
 export function restore(json) {
   const s = JSON.parse(json)
   valid(s && natural(s.version))
-  if (s.version > 1) throw Error('存檔來自較新版，請先更新遊戲')
-  while (s.version < 1) {
+  if (s.version > 2) throw Error('存檔來自較新版，請先更新遊戲')
+  while (s.version < 2) {
     const migrate = migrations.get(s.version)
     valid(migrate)
     migrate(s)
@@ -61,7 +157,7 @@ export function restore(json) {
     valid(natural(date) && goals.some((g) => g.id === id))
   valid(s.target === null || eq.some((e) => e.id === s.target))
   for (const [id, v] of Object.entries(s.buffs))
-    valid(['cat', 'burst', 'all'].includes(id) && natural(v) && v > 0)
+    valid(['cat', 'burst', 'all', 'rested', 'start'].includes(id) && natural(v) && v > 0)
   for (const e of [s.bat, s.gold]) {
     valid(natural(e.left) && e.left > 0 && typeof e.visible === 'boolean')
     if (e.visible) valid([e.x, e.y].every((n) => Number.isFinite(n) && n >= 0 && n <= 1))
@@ -76,6 +172,7 @@ export function restore(json) {
       ['limit', 'all', 'restart'].includes(s.settings.sound) &&
       ['zh', 'aa', 'sci', 'full'].includes(s.settings.format),
   )
+  validateSkills(s)
   return s
 }
 const encoder = new TextEncoder()
@@ -158,7 +255,8 @@ export class Store {
   async rows() {
     const req = this.db.transaction('slots').objectStore('slots').getAll()
     return new Promise((resolve, reject) => {
-      req.onsuccess = () => resolve(req.result.filter((r) => r.json).sort((a, b) => b.time - a.time))
+      req.onsuccess = () =>
+        resolve(req.result.filter((r) => r.json).sort((a, b) => b.time - a.time))
       req.onerror = () => reject(req.error)
     })
   }

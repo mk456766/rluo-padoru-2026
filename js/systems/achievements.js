@@ -1,6 +1,9 @@
-import { groups } from '../core/data.js'
+import { skillProgress } from '../core/skills.js'
+import { groups, goals } from '../core/data.js'
 export function progress(s, g, r) {
   switch (g.kind) {
+    case 'skills':
+      return skillProgress(s)[Number(g.id) - 101]
     case 'equipment':
       return s.n[g.target]
     case 'upgrade':
@@ -23,7 +26,7 @@ export function check(game, signals = []) {
     game.unlocks.push(id)
     game.dirty = true
     game.invalidate()
-    if (Object.keys(s.badges).length === 100) {
+    if (Object.keys(s.badges).length === goals.length) {
       s.completed = s.wall
       s.settings.golden = true
     }

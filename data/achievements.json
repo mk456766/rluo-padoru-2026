@@ -931,5 +931,85 @@
     "category": "隱藏成就",
     "kind": "secret",
     "hidden": true
+  },
+  {
+    "id": "101",
+    "name": "初窺門徑",
+    "description": "首次投資技能點",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "1"
+  },
+  {
+    "id": "102",
+    "name": "我全都要",
+    "description": "六系各至少投入 1 點",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "6"
+  },
+  {
+    "id": "103",
+    "name": "絕學",
+    "description": "首次取得任意終極技能",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "1"
+  },
+  {
+    "id": "104",
+    "name": "一代宗師",
+    "description": "任意一系全部點滿",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "1"
+  },
+  {
+    "id": "105",
+    "name": "雙修",
+    "description": "同時點滿任意兩系",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "2"
+  },
+  {
+    "id": "106",
+    "name": "三位一體",
+    "description": "同時點滿任意三系",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "3"
+  },
+  {
+    "id": "107",
+    "name": "融會貫通",
+    "description": "同時取得全部六個終極技能",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "6"
+  },
+  {
+    "id": "108",
+    "name": "重新做人",
+    "description": "轉生前已投入至少 1 點，配點時洗點或套用預設組，正式開局時至少一個原節點等級降低，且有原投入點數轉投其他節點。清空後點回原配置不算。",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "1"
+  },
+  {
+    "id": "109",
+    "name": "技能收藏家",
+    "description": "解鎖全部 36 個節點，無須滿級",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "36"
+  },
+  {
+    "id": "110",
+    "name": "全知全能",
+    "description": "全部 36 個節點達滿級，同步取得技能樹全滿紀錄",
+    "category": "轉生技能",
+    "kind": "skills",
+    "goal": "36"
   }
 ]

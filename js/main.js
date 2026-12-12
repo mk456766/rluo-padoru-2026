@@ -1,6 +1,8 @@
+import { tree, treeState, pinch, historySkills, reveal, dynamic, guides } from './ui/tree.js'
+import { byId, spent, summary, offlineLimit, hour } from './core/skills.js'
 import { Game, fresh } from './core/game.js'
-import { txt, ups, goals, settings, equipment, upgrades, B } from './core/data.js'
-import { prestige } from './core/economy.js'
+import { txt, ups, goals, settings, equipment, upgrades } from './core/data.js'
+import { prestige, clickValue } from './core/economy.js'
 import { openStore, restore, encode, decode } from './storage/save.js'
 import { time, date, format } from './utils/format.js'
 import { sky } from './ui/art.js'
@@ -68,7 +70,23 @@ function flush() {
     flush()
   }, 4000)
 }
+let ui = treeState()
+function skillPage() {
+  const s = g.s
+  show('tree', s.draft ? '轉生配點' : '轉生技能樹', tree(s, ui))
+  pinch(modal.querySelector('.skyMap'))
+  if (ui.id && matchMedia('(max-width:780px)').matches)
+    modal.querySelector('.chosen')?.scrollIntoView({ block: 'nearest' })
+}
+function pendingPage() {
+  if (!owner || !g || broken) return
+  if (g.s.phase === 'draft') skillPage()
+  if (g.s.phase === 'reveal') show('reveal', '聖誕異變', reveal(g.s))
+}
 function show(id, name, content) {
+  modal.querySelector('.dialogTop button').hidden = !!(
+    g?.s.phase !== 'play' && ['tree', 'reveal'].includes(id)
+  )
   page = id
   title(name, content)
 }
@@ -81,7 +99,11 @@ modal.onclose = () => {
   if (!modal.open) {
     page = ''
     preview = null
+    pendingPage()
   }
+}
+modal.oncancel = (e) => {
+  if (g?.s.phase !== 'play') e.preventDefault()
 }
 blocked.oncancel = (e) => e.preventDefault()
 function message(text) {
@@ -127,7 +149,8 @@ function draw() {
   if (g.unlocks.length) {
     const ids = g.unlocks.splice(0)
     if (ids.length > 5) notify('🏆 解鎖 ' + ids.length + ' 項成就 · 永久產量 +' + ids.length + '%')
-    else for (const id of ids) notify('🏆 ' + goals.find((x) => x.id === id).name + ' · 永久產量 +1%')
+    else
+      for (const id of ids) notify('🏆 ' + goals.find((x) => x.id === id).name + ' · 永久產量 +1%')
     audio.play('badge', s.settings)
     if (s.completed && ids.length && Object.keys(s.badges).length === goals.length)
       notify('🏆 Padoru 收藏大師 · 已解鎖金色外觀')
@@ -151,12 +174,20 @@ function draw() {
     $('content').innerHTML = stats(g)
     lastStats = now()
   }
+  if (page === 'tree' && ui.id === 'night' && $('dynamic') && now() - lastStats >= 1000) {
+    $('dynamic').textContent = dynamic(s, ui.id)
+    lastStats = now()
+  }
   if (page === 'prestige') {
     $('summary').innerHTML = prestigeView(g)
     $('confirmRebirth').disabled = !prestige(s).ready
   }
 }
 function welcome(away) {
+  if (g.s.phase !== 'play') {
+    if (!modal.open) pendingPage()
+    return
+  }
   if (away?.dt > 60000 && g.s.settings.offline) {
     show(
       'away',
@@ -164,13 +195,37 @@ function welcome(away) {
       '你離開了 ' +
         time(away.dt) +
         '。<p>在你不在的期間，阿洛大人依然努力地 Padoru。</p>' +
+        (away.sleep.gt(0) || away.shift.gt(0) || away.gift.gt(0) || away.cans.some(Boolean)
+          ? row('設備基礎收益', fmt(away.base))
+          : '') +
+        [
+          ['sleep', '睡覺也要工作'],
+          ['shift', '夜班津貼'],
+          ['gift', '回歸禮物'],
+        ]
+          .map(([k, n]) => (away[k].gt(0) ? row(n, '+' + fmt(away[k])) : ''))
+          .join('') +
+        (away.cans.some(Boolean)
+          ? row(
+              '黑炭帶回 ' + away.cans.reduce((a, b) => a + b, 0) + ' 個罐頭',
+              '+' + fmt(away.food),
+            ) +
+            away.cans
+              .map((v, i) => (v ? ['普通', '高級', '豪華', '黃金'][i] + ' ×' + v : ''))
+              .filter(Boolean)
+              .join(' · ')
+          : '') +
         row('獲得收益', fmt(away.gain) + ' Padoru') +
-        (away.dt > B.offlineHours * 3600000 ? '已達 24 小時收益上限。' : '') +
+        (away.rested ? '<p>精神飽滿已生效 10 分鐘</p>' : '') +
+        (away.dt > offlineLimit(g.s)
+          ? '已達 ' + offlineLimit(g.s) / hour + ' 小時收益上限。'
+          : '') +
         actions(button('close', '太棒了！', 'primary')),
     )
   }
 }
 function enter(next) {
+  ui = treeState()
   g = next
   clock = now()
   paused = document.hidden
@@ -208,6 +263,7 @@ async function start(force = false) {
       }
     }
     const next = new Game(saved ? restore(saved) : fresh())
+    next.s.combo = 0
     const away = main && !document.hidden ? next.resume(Date.now()) : null
     saveTime = main?.time || 0
     enter(next)
@@ -303,7 +359,7 @@ function backup(name) {
 }
 async function replace(next, name, clear = false) {
   if (busy || !owner) return false
-  const before = !clear && !broken ? backup(name) : null
+  const before = name && !clear && !broken ? backup(name) : null
   busy = true
   try {
     if (store) {
@@ -379,7 +435,7 @@ function previewSave(s) {
     row('儲存日期', date(s.wall)) +
       row('轉生等級', s.level) +
       row('生涯產量', fmt(s.life.income)) +
-      row('已取得成就', Object.keys(s.badges).length + ' / 100') +
+      row('已取得成就', Object.keys(s.badges).length + ' / ' + goals.length) +
       row('預計離線收益', fmt(away.gain)) +
       '<p>匯入後將覆蓋目前遊戲進度。</p>' +
       actions(button('save', '取消'), button('confirmImport', '確認匯入', 'red')),
@@ -395,7 +451,9 @@ async function act(action) {
   const [key, id] = action.split(':')
   if (
     broken &&
-    !['save', 'import', 'backup', 'confirmImport', 'delete', 'erase', 'reset', 'close'].includes(key)
+    !['save', 'import', 'backup', 'confirmImport', 'delete', 'erase', 'reset', 'close'].includes(
+      key,
+    )
   )
     return
   advance()
@@ -403,8 +461,97 @@ async function act(action) {
     o = s.settings
   g.input()
   switch (key) {
+    case 'tree':
+      ui = treeState()
+      skillPage()
+      break
+    case 'overview':
+    case 'branch':
+    case 'map':
+      ui = treeState()
+      if (key === 'branch') ui.branch = Number(id)
+      ui.map = key === 'map'
+      skillPage()
+      break
+    case 'node':
+      ui.id = id
+      ui.confirm = false
+      skillPage()
+      break
+    case 'dismiss':
+      s.tips.push(Number(id))
+      g.dirty = true
+      skillPage()
+      break
+    case 'invest':
+    case 'unlock':
+      if (key === 'invest' && byId[id].cost === 3) ui.confirm = true
+      else if (key === 'invest' || (ui.confirm && ui.id === id)) {
+        g.invest(id)
+        ui.confirm = false
+      }
+      skillPage()
+      break
+    case 'resetSkills':
+      g.configure()
+      ui = treeState()
+      skillPage()
+      break
+    case 'preset':
+      ui.presets = !ui.presets
+      skillPage()
+      break
+    case 'storeBuild':
+      s.presets[id] = {
+        name:
+          $('slot' + id)
+            .value.trim()
+            .slice(0, 24) || '配置 ' + (+id + 1),
+        build: { ...(s.draft ?? s.build) },
+      }
+      g.dirty = true
+      skillPage()
+      break
+    case 'historyBuild': {
+      const [i, field, slot] = id.split('-')
+      const build = s.history[i][field]
+      if (build && (!s.presets[slot] || window.confirm('覆寫預設 ' + (+slot + 1) + '？'))) {
+        s.presets[slot] = {
+          name: '第 ' + (+i + 1) + ' 輪' + (field === 'opening' ? '開局' : '結束'),
+          build: { ...build },
+        }
+        g.dirty = true
+        message('已儲存至預設 ' + (+slot + 1))
+      }
+      break
+    }
+    case 'useBuild':
+      if (g.configure(s.presets[id].build)) {
+        ui = treeState()
+        skillPage()
+      }
+      break
+    case 'startRound':
+    case 'begin': {
+      const next = new Game(restore(JSON.stringify(s)))
+      if (key === 'startRound') {
+        if (o.tutorial)
+          for (const i of spent(s.build) ? [6, 7] : [6])
+            if (!next.s.tips.includes(i)) next.s.tips.push(i)
+        if (!next.commitBuild()) break
+      } else {
+        if (!next.beginRound()) break
+        if (o.tutorial && !next.s.tips.includes(8)) next.s.tips.push(8)
+      }
+      if (await replace(next, null)) pendingPage()
+      break
+    }
+    case 'mutation':
+      show('mutation', '聖誕異變', reveal(s))
+      break
     case 'close':
       close()
+      pendingPage()
       break
     case 'menu':
       show('menu', '選單', actions(menu()))
@@ -438,10 +585,12 @@ async function act(action) {
       if (reward) notify('⭐ ' + reward.name, true)
       break
     }
-    case 'bat':
-      if (g.bat())
+    case 'bat': {
+      const first = s.badges['093'] === undefined
+      if (g.bat() && first)
         window.open('https://www.youtube.com/shorts/rpTXPFWEIsY', '_blank', 'noopener,noreferrer')
       break
+    }
     case 'next':
       s.tips.push(Number($('tip').dataset.index))
       g.changed = true
@@ -454,7 +603,11 @@ async function act(action) {
       s.tips = []
       o.tutorial = true
       g.dirty = true
-      show('teach', '新手教學', txt.tips.map((t, i) => '<p>' + (i + 1) + '. ' + t + '</p>').join(''))
+      show(
+        'teach',
+        '新手教學',
+        txt.tips.map((t, i) => '<p>' + (i + 1) + '. ' + t + '</p>').join(''),
+      )
       break
     case 'stats':
       show(key, '遊戲統計', stats(g))
@@ -466,7 +619,7 @@ async function act(action) {
         s.history
           .map(
             (h, i) =>
-              `<details><summary>第 ${i + 1} 次 · ${date(h.at)}</summary>${row('等級', h.before + ' → ' + h.after + ' (+' + h.gain + ')') + row('本輪耗時', time(h.duration)) + row('主動遊玩', time(h.active)) + row('本輪產量', fmt(h.income)) + row('有效點擊', h.clicks)}</details>`,
+              `<details><summary>第 ${i + 1} 次 · ${date(h.at)}</summary>${row('等級', h.before + ' → ' + h.after + ' (+' + h.gain + ')') + row('本輪耗時', time(h.duration)) + row('主動遊玩', time(h.active)) + row('本輪產量', fmt(h.income)) + row('有效點擊', h.clicks) + historySkills(h, i)}</details>`,
           )
           .reverse()
           .join('') || '尚未轉生',
@@ -500,7 +653,8 @@ async function act(action) {
       show(
         key,
         '準備轉生',
-        '<div id="summary"></div>' +
+        actions(button('tree', '技能樹 · ' + (s.history.length - spent(s.build)) + ' 點')) +
+          '<div id="summary"></div>' +
           actions(
             button('close', '取消'),
             '<button id="confirmRebirth" class="red" data-act="confirm">確認轉生</button>',
@@ -516,9 +670,14 @@ async function act(action) {
             '🎄 首次通關！',
             '<strong>聖誕快樂！</strong>' +
               winStats(next.s) +
+              '<h3>突破轉生極限</h3><p>從下次轉生起，每個已解鎖節點提高 1 級上限，終極技能提高 3 級。</p>' +
+              row(
+                '基礎 8 級 ＋ ' + summary(next.s.build).bonus + ' 級',
+                '上限 ' + (8 + summary(next.s.build).bonus) + ' 級',
+              ) +
               actions(button('close', '繼續遊玩', 'red')),
           )
-        else notify('轉生成功 · Lv.' + next.s.level, true)
+        else pendingPage()
       }
       break
     }
@@ -530,14 +689,25 @@ async function act(action) {
           .map(
             (t, i) =>
               '<p><b>' +
-              ['操作', '設備', '升級', '收益', '黃金 Padoru', '成就', '轉生', '離線', '存檔', '快捷鍵'][
-                i
-              ] +
+              [
+                '操作',
+                '設備',
+                '升級',
+                '收益',
+                '黃金 Padoru',
+                '成就',
+                '轉生',
+                '離線',
+                '存檔',
+                '快捷鍵',
+              ][i] +
               '</b>　' +
               t +
               '</p>',
           )
-          .join(''),
+          .join('') +
+          '<h3>轉生技能</h3>' +
+          guides.map((v) => '<p>' + v + '</p>').join(''),
       )
       break
     case 'settings':
@@ -635,7 +805,7 @@ function tap(x, y) {
     if (o.particles) particles(x, y)
     if (o.float) {
       const label = document.createElement('div')
-      label.className = 'gain'
+      label.className = 'gain' + (g.crit ? ' crit' : '') + (g.burst ? ' burst' : '')
       label.textContent = '+' + fmt(v)
       label.style.left = x + 'px'
       label.style.top = y - 20 + 'px'
@@ -663,7 +833,12 @@ document.addEventListener('click', (e) => {
     $('tooltip').hidden = true
     invoke(el.dataset.act)
   }
-  if (el.dataset.full && (e.pointerType === 'touch' || matchMedia('(hover:none)').matches)) {
+})
+// WebKit 觸控文字時可能只送出指標事件。
+document.addEventListener('pointerup', (e) => {
+  if (e.pointerType !== 'touch' || modal.open || !g || !owner) return
+  const el = e.target.closest('[data-full]')
+  if (el) {
     showTooltip(el)
     tooltipTimer = setTimeout(() => ($('tooltip').hidden = true), 2500)
   }
@@ -688,13 +863,18 @@ function showTooltip(el) {
     id = el.dataset.act?.split(':')[1]
   tooltip.classList.toggle('number-tip', !id)
   if (id) tooltip.innerHTML = info(g, equipment[id] || upgrades[id])
-  else tooltip.textContent = el.dataset.full + (['auto', 'avg'].includes(el.id) ? ' Padoru/s' : ' Padoru')
+  else
+    tooltip.textContent =
+      el.dataset.full + (['auto', 'avg'].includes(el.id) ? ' Padoru/s' : ' Padoru')
   tooltip.hidden = false
   const rect = el.getBoundingClientRect()
   if (!id) {
     const left = rect.left + (rect.width - tooltip.offsetWidth) / 2
     tooltip.style.left = Math.max(5, Math.min(left, innerWidth - tooltip.offsetWidth - 5)) + 'px'
-    tooltip.style.top = (rect.top > tooltip.offsetHeight + 10 ? rect.top - tooltip.offsetHeight - 5 : rect.bottom + 5) + 'px'
+    tooltip.style.top =
+      (rect.top > tooltip.offsetHeight + 10
+        ? rect.top - tooltip.offsetHeight - 5
+        : rect.bottom + 5) + 'px'
     return
   }
   tooltip.style.left = Math.max(5, rect.left - tooltip.offsetWidth - 5) + 'px'
@@ -718,7 +898,10 @@ document.addEventListener('keydown', (e) => {
     return
   if (e.key === 'Escape' && modal.open) {
     e.preventDefault()
-    close()
+    if (g.s.phase === 'play' || !['tree', 'reveal'].includes(page)) {
+      close()
+      pendingPage()
+    }
     return
   }
   if (modal.open) return
@@ -737,7 +920,7 @@ document.addEventListener('keydown', (e) => {
     notify(o.mute ? '已靜音' : '音效已開啟', true)
   }
   if ('12345'.includes(key)) invoke('batch:' + ['1', '5', '10', '100', 'max'][Number(key) - 1])
-  const target = { a: 'badges', s: 'stats', r: 'prestige', f: 'full' }[key]
+  const target = { a: 'badges', s: 'stats', r: 'prestige', t: 'tree', f: 'full' }[key]
   if (target) invoke(target)
 })
 document.addEventListener('input', (e) => {
@@ -769,10 +952,17 @@ window.render_game_to_text = () =>
       screen: owner ? page || 'game' : 'inactive',
       cash: g.s.cash,
       auto: g.r.auto,
-      tap: g.r.tap,
+      tap: clickValue(g.s, g.r),
       counts: g.s.n,
       upgrades: g.s.u,
       level: g.s.level,
+      phase: g.s.phase,
+      build: g.s.draft ?? g.s.build,
+      points: g.s.history.length - spent(g.s.draft ?? g.s.build),
+      cap: prestige(g.s).cap,
+      mutation: g.s.mutation,
+      combo: g.s.combo,
+      charge: g.s.charge,
       achievements: Object.keys(g.s.badges),
       batch: g.s.settings.batch,
       coords: 'stage normalized, top left (0,0), right/down',
@@ -786,7 +976,8 @@ try {
   store = await openStore(namespace)
   // A reload can tear down IndexedDB before the release transaction commits.
   const previous = sessionStorage.getItem(namespace)
-  if (previous && performance.getEntriesByType('navigation')[0]?.type === 'reload') store.id = previous
+  if (previous && performance.getEntriesByType('navigation')[0]?.type === 'reload')
+    store.id = previous
   sessionStorage.setItem(namespace, store.id)
 } catch {
   store = null
